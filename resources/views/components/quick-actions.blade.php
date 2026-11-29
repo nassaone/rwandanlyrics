@@ -1,9 +1,9 @@
 @php($owner = \App\Support\ProAccess::ownsArtist())
-<div class="relative" x-data="{ open: false }" @keydown.escape.window="open = false" @click.outside="open = false">
+<div class="sm:relative" x-data="{ open: false }" @keydown.escape.window="open = false" @click.outside="open = false">
     <button type="button" class="inline-flex size-11 items-center justify-center rounded-lg hover:bg-surface" @click="open = !open" :aria-expanded="open" aria-haspopup="true" aria-label="Quick actions" title="Quick actions">
         <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
     </button>
-    <div x-show="open" x-cloak x-transition.opacity.duration.100ms class="absolute right-0 top-full z-40 mt-1 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-page p-1 shadow-lg" role="menu">
+    <div x-show="open" x-cloak x-transition.opacity.duration.100ms class="absolute left-4 right-4 top-full z-40 mt-1 rounded-xl border border-line bg-page p-1 shadow-lg sm:left-auto sm:right-0 sm:w-72" role="menu">
         @foreach (array_filter([
             ['Request a lyric', 'Ask for a song we do not have yet', route('lyrics.request'), true],
             ['Add lyrics', 'Share the words you know', route('contribute.create'), true],
