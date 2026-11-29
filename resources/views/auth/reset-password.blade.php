@@ -1,5 +1,5 @@
 <x-layouts.app title="Choose a new password" robots="noindex,nofollow">
-    <div class="mx-auto max-w-sm rounded-xl border border-line p-5 sm:p-8">
+    <div class="mx-auto max-w-sm rounded-2xl border border-accent-600/25 bg-surface p-6 shadow-xl shadow-black/20 sm:p-10">
         <h1>Choose a new password</h1>
         <form method="POST" action="{{ route('password.store') }}" class="mt-4 space-y-4">
             @csrf

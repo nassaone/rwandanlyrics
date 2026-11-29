@@ -1,5 +1,5 @@
 <x-layouts.app title="Reset your password" robots="noindex,nofollow">
-    <div class="mx-auto max-w-sm rounded-xl border border-line p-5 sm:p-8">
+    <div class="mx-auto max-w-sm rounded-2xl border border-accent-600/25 bg-surface p-6 shadow-xl shadow-black/20 sm:p-10">
         <h1>Reset your password</h1>
         <p class="mt-1 text-sm text-muted">Enter your email and we will send you a reset link.</p>
         <form method="POST" action="{{ route('password.email') }}" class="mt-4 space-y-4">

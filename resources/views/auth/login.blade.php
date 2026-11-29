@@ -1,6 +1,6 @@
 <x-layouts.app title="Log in" robots="noindex,nofollow">
-    <div class="mx-auto max-w-sm rounded-xl border border-line p-5 sm:p-8">
-        <h1>Log in</h1>
+    <div class="mx-auto max-w-sm rounded-2xl border border-accent-600/25 bg-surface p-6 shadow-xl shadow-black/20 sm:p-10">
+        <x-logo-mark class="mb-4 h-8 w-auto text-accent-600" /><h1 class="text-3xl">Log in</h1>
         <form method="POST" action="{{ route('login') }}" class="mt-4 space-y-4">
             @csrf
             <x-field name="email" label="Email" type="email" autocomplete="username" required autofocus />

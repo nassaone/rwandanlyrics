@@ -1,6 +1,6 @@
 @php($adding = $song && ! $song->currentLyric)
 <x-layouts.app :title="$adding ? 'Add lyrics' : ($song ? 'Suggest a correction' : 'Submit a song')" robots="noindex,nofollow">
-    <h1>{{ $adding ? 'Add lyrics' : ($song ? 'Suggest a correction' : 'Submit a song') }}</h1>
+    <h1 class="text-3xl sm:text-4xl">{{ $adding ? 'Add lyrics' : ($song ? 'Suggest a correction' : 'Submit a song') }}</h1>
     <p class="mt-1 text-sm text-muted">Only submit lyrics you wrote or have permission to share. An editor reviews every submission before anything is published. If your lyrics are approved, your name is shown on the song page as the contributor.</p>
 
     <form method="POST" action="{{ route('contribute.store') }}" class="mt-6 space-y-5">
@@ -13,7 +13,7 @@
         <x-textarea name="lyrics" label="Lyrics" rows="14" :value="$song?->currentLyric?->body" required />
         <x-textarea name="notes" label="Notes for the editor (optional)" rows="3" />
 
-        <fieldset class="space-y-3 rounded-md border border-line p-4">
+        <fieldset class="space-y-3 rounded-2xl border border-line bg-surface p-5">
             <legend class="px-1 text-sm font-medium">Rights</legend>
             <x-field name="rights_holder" label="Who owns the lyrics? (optional)" />
             <x-field name="rights_source" label="Proof or permission, e.g. a link or message (optional)" />
