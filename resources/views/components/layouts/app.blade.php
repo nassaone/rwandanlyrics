@@ -42,7 +42,7 @@
     <header class="sticky top-0 z-30 border-b border-line bg-page/95 backdrop-blur" x-data="{ open: false }" @keydown.escape.window="open = false">
         <div class="flex h-1" aria-hidden="true"><span class="flex-1 bg-accent-600"></span><span class="flex-1 bg-sun"></span><span class="flex-1 bg-sky"></span></div>
         <div class="mx-auto max-w-5xl px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-            <a href="{{ route('home') }}" class="font-display text-2xl font-bold tracking-tight"><span class="inline-flex items-center gap-2"><x-logo-mark class="h-6 w-auto text-accent-600" />Vocal Vibes <span class="text-accent-600">Nation</span></span></a>
+            <a href="{{ route('home') }}" class="shrink-0 whitespace-nowrap font-display text-lg font-bold tracking-tight sm:text-2xl"><span class="inline-flex items-center gap-1.5 whitespace-nowrap sm:gap-2"><x-logo-mark class="h-5 w-auto shrink-0 text-accent-600 sm:h-6" />Vocal Vibes <span class="text-accent-600">Nation</span></span></a>
             <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Main">
                 <x-nav-links />
             </nav>
