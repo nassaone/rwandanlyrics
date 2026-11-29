@@ -3,8 +3,8 @@
   "short_name": "Vocal Vibes",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#1b6b45",
+  "background_color": "#0c0d0c",
+  "theme_color": "#0c0d0c",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -14,7 +14,8 @@
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

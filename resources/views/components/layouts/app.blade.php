@@ -9,10 +9,10 @@
     <meta name="description" content="{{ $pageDescription }}">
     <meta name="robots" content="{{ app(\App\Services\SettingsService::class)->bool('search_indexing') ? $robots : 'noindex,nofollow' }}">
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="48x48">
-    <link rel="icon" href="{{ asset('favicon-96.png') }}?v=2" type="image/png" sizes="96x96">
-    <link rel="icon" href="{{ asset('favicon.svg') }}?v=2" type="image/svg+xml" sizes="any">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2">
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=3" sizes="48x48">
+    <link rel="icon" href="{{ asset('favicon-96.png') }}?v=3" type="image/png" sizes="96x96">
+    <link rel="icon" href="{{ asset('favicon.svg') }}?v=3" type="image/svg+xml" sizes="any">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=3">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <meta name="color-scheme" content="light dark">
     <script src="{{ asset('theme-init.js') }}"></script>
@@ -42,7 +42,7 @@
     <header class="sticky top-0 z-30 border-b border-line bg-page/95 backdrop-blur" x-data="{ open: false }" @keydown.escape.window="open = false">
         <div class="flex h-1" aria-hidden="true"><span class="flex-1 bg-accent-600"></span><span class="flex-1 bg-sun"></span><span class="flex-1 bg-sky"></span></div>
         <div class="mx-auto max-w-5xl px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-            <a href="{{ route('home') }}" class="font-display text-2xl font-bold tracking-tight">Vocal Vibes <span class="text-accent-600">Nation</span></a>
+            <a href="{{ route('home') }}" class="font-display text-2xl font-bold tracking-tight"><span class="inline-flex items-center gap-2"><x-logo-mark class="h-6 w-auto text-accent-600" />Vocal Vibes <span class="text-accent-600">Nation</span></span></a>
             <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Main">
                 <x-nav-links />
             </nav>
@@ -83,7 +83,7 @@
         <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6">
             <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
                 <div>
-                    <p class="font-display text-3xl font-semibold text-ink">Vocal Vibes <span class="text-accent-600">Nation</span></p>
+                    <p class="font-display text-3xl font-semibold text-ink"><span class="inline-flex items-center gap-2"><x-logo-mark class="h-6 w-auto text-accent-600" />Vocal Vibes <span class="text-accent-600">Nation</span></span></p>
                     <p class="mt-2 max-w-xs">{{ config('rwandanlyrics.tagline', 'Rwandan and East African lyrics, artists and albums.') }}</p>
                     @php
                         $social = ['facebook' => 'Facebook', 'instagram' => 'Instagram', 'x' => 'X', 'youtube' => 'YouTube', 'tiktok' => 'TikTok', 'whatsapp' => 'WhatsApp'];
