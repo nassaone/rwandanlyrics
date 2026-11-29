@@ -14,10 +14,10 @@
     <article class="lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-10">
         <div class="min-w-0">
             <header class="flex items-start gap-4 sm:gap-5">
-                <x-avatar :media="$song->cover" :name="$song->title" shape="square" size="size-20 sm:size-28 text-3xl" />
+                <x-avatar :media="$song->cover" :name="$song->title" shape="square" size="size-24 sm:size-36 text-3xl shadow-2xl shadow-black/40 ring-1 ring-accent-600/30" />
                 <div class="min-w-0">
-                    <h1>{{ $song->title }}</h1>
-                    <p class="mt-1 text-muted">
+                    <h1 class="text-3xl leading-tight sm:text-5xl">{{ $song->title }}</h1>
+                    <p class="mt-2 text-lg text-muted">
                         @foreach ($song->artists as $artist)
                             @if (in_array($artist->id, $linkableArtistIds, true))
                                 <a href="{{ route('artists.show', $artist->slug) }}" class="text-accent-600 hover:underline">{{ $artist->name }}</a>@else{{ $artist->name }}@endif{{ $loop->last ? '' : ', ' }}
@@ -51,14 +51,14 @@
                 <h2 id="lyrics-heading" class="sr-only">Lyrics</h2>
                 <x-lyrics-toolbar :song="$song" :artists="$artistNames" :body="$song->currentLyric?->body" />
                 @if ($song->currentLyric)
-                    <div class="mt-2 rounded-xl border border-line border-l-4 border-l-sun bg-surface px-5 py-7 sm:px-9">
-                        <x-lyrics-body :text="$song->currentLyric->body" />
+                    <div class="mt-2 overflow-hidden rounded-2xl border border-accent-600/25 bg-surface shadow-xl shadow-black/20"><div class="flex h-1" aria-hidden="true"><span class="flex-[3] bg-accent-600"></span><span class="flex-1 bg-sun"></span><span class="flex-1 bg-sky"></span></div><div class="px-5 py-8 sm:px-10">
+                        <x-lyrics-body :text="$song->currentLyric->body" /></div>
                     </div>
                     @if ($contributor)
                         <p class="mt-3 text-sm text-muted" data-contributor>Lyrics contributed by <span class="font-medium text-ink">{{ $contributor->name }}</span></p>
                     @endif
                 @else
-                    <div class="rounded-xl border border-dashed border-line bg-surface px-6 py-10 text-center">
+                    <div class="rounded-2xl border border-dashed border-accent-600/40 bg-surface px-6 py-12 text-center">
                         <p class="text-lg font-semibold">Lyrics are not available for this song yet</p>
                         <p class="mx-auto mt-2 max-w-md text-sm text-muted">Know the words? Add them. An editor reviews every submission, and your name is shown as the contributor once the lyrics are approved.</p>
                         <a href="{{ route('contribute.create', ['song' => $song->slug]) }}" class="mt-5 inline-flex min-h-11 items-center justify-center rounded-md bg-accent-600 px-5 py-2 text-sm font-medium text-on-accent hover:bg-accent-700">Add lyrics</a>
@@ -86,17 +86,17 @@
             @endif
 
             @if ($moreArtist)
-                <section class="rounded-xl border border-line p-5" aria-label="About the artist">
+                <section class="rounded-2xl border border-line bg-surface p-5" aria-label="About the artist">
                     <div class="flex items-center gap-3">
                         <x-avatar :media="$moreArtist->image" :name="$moreArtist->name" size="size-14 text-lg" />
-                        <a href="{{ route('artists.show', $moreArtist->slug) }}" class="min-w-0 text-lg font-semibold hover:text-accent-600">{{ $moreArtist->name }}</a>
+                        <a href="{{ route('artists.show', $moreArtist->slug) }}" class="min-w-0 font-display text-xl font-semibold hover:text-accent-600">{{ $moreArtist->name }}</a>
                     </div>
                     <a href="{{ route('artists.show', $moreArtist->slug) }}" class="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-md border border-line bg-page px-4 py-2 text-sm font-medium hover:bg-accent-50">View all lyrics by {{ $moreArtist->name }}</a>
                 </section>
             @endif
 
             @if ($hasInfo)
-                <section class="rounded-xl border border-line p-5" aria-labelledby="about-heading">
+                <section class="rounded-2xl border border-line bg-surface p-5" aria-labelledby="about-heading">
                     <h2 id="about-heading" class="text-base">About this song</h2>
                     <dl class="mt-3 divide-y divide-line text-sm">
                         @if ($album)
@@ -121,7 +121,7 @@
                 </section>
             @endif
 
-            <section class="rounded-xl border border-line bg-surface p-5" aria-labelledby="report-heading">
+            <section class="rounded-2xl border border-line bg-surface p-5" aria-labelledby="report-heading">
                 <h2 id="report-heading" class="text-base">Something wrong with these lyrics?</h2>
                 <p class="mt-1 text-sm text-muted">Tell us about a mistake or send the corrected text. Rights holders can ask for removal on the takedown page.</p>
                 <div class="mt-4 flex flex-col gap-2">

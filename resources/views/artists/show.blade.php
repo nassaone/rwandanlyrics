@@ -8,18 +8,18 @@
     <x-breadcrumbs :items="['Home' => route('home'), 'Artists' => route('artists.index'), $artist->name => null]" />
     <div class="mt-3"><x-share :title="$artist->name" :text="'Lyrics by '.$artist->name.' on '.config('app.name')" /></div>
 
-    <header class="overflow-hidden rounded-2xl border border-line">
+    <header class="overflow-hidden rounded-3xl border border-accent-600/20 bg-surface">
         @if ($artist->banner)
             <img src="{{ $artist->banner->url() }}" alt="" class="h-40 w-full object-cover sm:h-56">
         @else
-            <div class="h-24 bg-accent-100 sm:h-32" aria-hidden="true"></div>
+            <div class="relative h-28 bg-gradient-to-br from-accent-600/30 via-surface to-page sm:h-40" aria-hidden="true"><x-logo-mark class="absolute right-6 top-1/2 h-16 w-auto -translate-y-1/2 text-accent-600/15 sm:h-24" /></div>
         @endif
         <div class="flex flex-col gap-4 px-5 pb-6 sm:flex-row sm:items-end sm:px-8">
             <div class="-mt-12 shrink-0 sm:-mt-16">
-                <x-avatar :media="$artist->image" :name="$artist->name" size="size-24 sm:size-32 text-4xl ring-4 ring-page" />
+                <x-avatar :media="$artist->image" :name="$artist->name" size="size-24 sm:size-32 text-4xl ring-4 ring-surface" />
             </div>
             <div class="min-w-0">
-                <h1 class="flex flex-wrap items-center gap-2">{{ $artist->name }}@if ($artist->claimed_by)<span class="inline-flex items-center rounded-full bg-accent-100 px-2.5 py-0.5 text-xs font-medium text-accent-700" title="This profile is managed by the artist">Verified</span>@endif</h1>
+                <h1 class="flex flex-wrap items-center gap-2 text-3xl sm:text-5xl">{{ $artist->name }}@if ($artist->claimed_by)<span class="inline-flex items-center gap-1 rounded-full bg-accent-600 px-2.5 py-0.5 font-sans text-xs font-semibold text-on-accent" title="This profile is managed by the artist"><svg class="size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Verified</span>@endif</h1>
                 <p class="mt-1 text-sm text-muted">{{ $songs->total() }} {{ \Illuminate\Support\Str::plural('lyric', $songs->total()) }}, {{ $albums->count() }} {{ \Illuminate\Support\Str::plural('album', $albums->count()) }}</p>
                 @if ($artist->genres->isNotEmpty())
         <ul class="mt-3 flex flex-wrap gap-2">
@@ -57,7 +57,7 @@
             <h2 id="albums" class="mt-1">Albums</h2>
             <ul class="mt-2 md:grid md:grid-cols-2 md:gap-x-10">
                 @foreach ($albums as $album)
-                    <li class="border-b border-line py-3 last:border-0">
+                    <li class="my-1.5 rounded-xl border border-line bg-surface px-4 py-3 hover:border-accent-600/50">
                         <a href="{{ route('albums.show', $album->slug) }}" class="font-medium hover:text-accent-600">{{ $album->title }}</a>
                         @if ($album->release_date)<span class="text-sm text-muted"> ({{ $album->release_date->format('Y') }})</span>@endif
                     </li>
@@ -86,7 +86,7 @@
             <ul class="mt-3 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
                 @foreach ($similar as $item)
                     <li>
-                        <a href="{{ route('artists.show', $item->slug) }}" class="flex items-center gap-3 rounded-xl border border-line p-3 hover:bg-accent-50">
+                        <a href="{{ route('artists.show', $item->slug) }}" class="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 hover:border-accent-600/50">
                             <x-avatar :media="$item->image" :name="$item->name" size="size-10" />
                             <span class="min-w-0 font-medium">{{ $item->name }}</span>
                         </a>
