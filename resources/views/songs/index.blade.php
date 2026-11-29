@@ -9,7 +9,7 @@
     @endphp
 
     <x-breadcrumbs :items="['Home' => route('home'), 'Lyrics' => null]" />
-    <h1>Lyrics</h1>
+    <h1 class="text-4xl sm:text-5xl">Lyrics</h1>
     <p class="mt-1 text-sm text-muted">
         {{ number_format($total) }} {{ \Illuminate\Support\Str::plural('song', $total) }}@if ($genre) in {{ $genre->name }}@endif
         @if ($sort === 'trending') · based on views in the last 14 days @endif
@@ -19,7 +19,7 @@
         @foreach ($tabs as $key => $label)
             <a href="{{ $link($key, $genre?->slug) }}"
                @if ($sort === $key) aria-current="true" @endif
-               class="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium {{ $sort === $key ? 'bg-accent-600 text-on-accent' : 'border border-line text-ink hover:bg-accent-50' }}">{{ $label }}</a>
+               class="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium {{ $sort === $key ? 'bg-accent-600 text-on-accent' : 'border border-line text-ink hover:border-accent-600/60 hover:bg-surface' }}">{{ $label }}</a>
         @endforeach
     </nav>
 

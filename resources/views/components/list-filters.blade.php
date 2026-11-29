@@ -9,7 +9,7 @@
     @foreach ($tabs as $key => $label)
         <a href="{{ $link($key, $genre?->slug) }}"
            @if ($sort === $key) aria-current="true" @endif
-           class="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium {{ $sort === $key ? 'bg-accent-600 text-on-accent' : 'border border-line text-ink hover:bg-accent-50' }}">{{ $label }}</a>
+           class="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium {{ $sort === $key ? 'bg-accent-600 text-on-accent' : 'border border-line text-ink hover:border-accent-600/60 hover:bg-surface' }}">{{ $label }}</a>
     @endforeach
 </nav>
 @if ($genres->isNotEmpty())
