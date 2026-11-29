@@ -50,7 +50,9 @@ class SeoSchema
             'name' => $artist->name,
             'url' => route('artists.show', $artist->slug),
             'image' => $artist->relationLoaded('image') ? $artist->image?->url() : null,
-            'sameAs' => $artist->website ? [$artist->website] : null,
+            'description' => filled($artist->bio) ? Str::limit(trim(strip_tags((string) $artist->bio)), 300) : null,
+            'sameAs' => collect([$artist->website])->merge(array_values((array) $artist->social_links))
+                ->filter(fn ($u) => is_string($u) && preg_match('#^https?://#i', $u))->unique()->values()->all() ?: null,
         ]);
     }
 
