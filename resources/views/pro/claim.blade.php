@@ -52,6 +52,7 @@
                         <div>
                             <p class="font-medium">{{ $claim->artist?->name ?? $claim->artist_name }}</p>
                             @if ($claim->review_note)<p class="text-sm text-muted">{{ $claim->review_note }}</p>@endif
+                            @if ($claim->status === 'approved')<a href="{{ route('pro.dashboard') }}" class="text-sm text-accent-600 hover:underline">Open your dashboard</a>@endif
                         </div>
                         <span class="rounded-full border border-line px-3 py-0.5 text-sm">{{ ucfirst($claim->status) }}</span>
                     </li>

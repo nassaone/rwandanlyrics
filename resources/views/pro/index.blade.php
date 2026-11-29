@@ -1,3 +1,4 @@
+@php($owner = auth()->check() && \App\Models\Artist::where('claimed_by', auth()->id())->exists())
 <x-layouts.app title="Vocal Vibes Nation Pro: free profiles for artists" description="Claim your artist profile on Vocal Vibes Nation Pro. Free for Rwandan and East African artists: a page you control, correct lyrics, and every song found on Google.">
     <section class="rounded-2xl bg-accent-600 px-6 py-12 text-on-accent sm:px-12 sm:py-16">
         <p class="text-sm font-semibold text-on-accent/80">Vocal Vibes Nation Pro</p>
@@ -5,7 +6,11 @@
         <p class="mt-5 max-w-xl text-lg text-on-accent/90">Free for Rwandan and East African artists. Claim your profile, keep your lyrics correct, and get found by the people searching for your songs.</p>
         <div class="mt-8 flex flex-wrap gap-3">
             @auth
-                <a href="{{ route('pro.claim') }}" class="inline-flex min-h-12 items-center rounded-full bg-sun px-6 font-semibold text-on-sun hover:opacity-90">Claim your profile</a>
+                @if ($owner)
+                    <a href="{{ route('pro.dashboard') }}" class="inline-flex min-h-12 items-center rounded-full bg-sun px-6 font-semibold text-on-sun hover:opacity-90">Open your dashboard</a>
+                @else
+                    <a href="{{ route('pro.claim') }}" class="inline-flex min-h-12 items-center rounded-full bg-sun px-6 font-semibold text-on-sun hover:opacity-90">Claim your profile</a>
+                @endif
             @else
                 <a href="{{ route('register') }}" class="inline-flex min-h-12 items-center rounded-full bg-sun px-6 font-semibold text-on-sun hover:opacity-90">Create a free account</a>
                 <a href="{{ route('login') }}" class="inline-flex min-h-12 items-center rounded-full border border-on-accent/50 px-6 font-semibold hover:bg-on-accent/10">Log in to claim</a>

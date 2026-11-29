@@ -19,7 +19,7 @@
                 <x-avatar :media="$artist->image" :name="$artist->name" size="size-24 sm:size-32 text-4xl ring-4 ring-page" />
             </div>
             <div class="min-w-0">
-                <h1>{{ $artist->name }}</h1>
+                <h1 class="flex flex-wrap items-center gap-2">{{ $artist->name }}@if ($artist->claimed_by)<span class="inline-flex items-center rounded-full bg-accent-100 px-2.5 py-0.5 text-xs font-medium text-accent-700" title="This profile is managed by the artist">Verified</span>@endif</h1>
                 <p class="mt-1 text-sm text-muted">{{ $songs->total() }} {{ \Illuminate\Support\Str::plural('lyric', $songs->total()) }}, {{ $albums->count() }} {{ \Illuminate\Support\Str::plural('album', $albums->count()) }}</p>
                 @if ($artist->genres->isNotEmpty())
         <ul class="mt-3 flex flex-wrap gap-2">
@@ -32,8 +32,24 @@
         </div>
     </header>
 
-    @if ($artist->bio)
-        <p class="mt-6 max-w-2xl whitespace-pre-line">{{ $artist->bio }}</p>
+    @php($social = array_filter((array) $artist->social_links, fn ($u) => is_string($u) && preg_match('#^https?://#i', $u)))
+    @if ($artist->bio || $artist->website || $social)
+        <section class="mt-6 max-w-2xl" aria-labelledby="about-artist">
+            <h2 id="about-artist" class="mt-1">About {{ $artist->name }}</h2>
+            @if ($artist->bio)
+                <p class="mt-2 whitespace-pre-line">{{ $artist->bio }}</p>
+            @endif
+            @if ($artist->website || $social)
+                <ul class="mt-3 flex flex-wrap gap-2 text-sm">
+                    @if ($artist->website)
+                        <li><a href="{{ $artist->website }}" target="_blank" rel="noopener nofollow" class="inline-flex min-h-9 items-center rounded-full border border-line px-3 hover:bg-surface">Website</a></li>
+                    @endif
+                    @foreach ($social as $key => $url)
+                        <li><a href="{{ $url }}" target="_blank" rel="noopener nofollow" class="inline-flex min-h-9 items-center rounded-full border border-line px-3 hover:bg-surface">{{ \App\Http\Controllers\ProDashboardController::SOCIAL[$key] ?? ucfirst($key) }}</a></li>
+                    @endforeach
+                </ul>
+            @endif
+        </section>
     @endif
 
     @if ($albums->isNotEmpty())

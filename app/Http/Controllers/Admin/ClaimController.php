@@ -52,6 +52,11 @@ class ClaimController extends Controller
                 'reviewed_by' => $request->user()->id, 'reviewed_at' => now(),
             ])->save();
 
+            $owner = $claim->user;
+            if ($owner && ! $owner->atLeast(\App\Enums\Role::Contributor)) {
+                $owner->forceFill(['role' => \App\Enums\Role::Contributor])->save();
+            }
+
             AuditLogger::record('claim.approved', $claim);
         });
 

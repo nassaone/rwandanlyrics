@@ -28,6 +28,7 @@ use App\Http\Controllers\GenreController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegalPageController;
 use App\Http\Controllers\ProController;
+use App\Http\Controllers\ProDashboardController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SocialCardController;
@@ -178,3 +179,10 @@ Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':admin'
         Route::post('claims/{claim}/approve', [ClaimController::class, 'approve'])->name('claims.approve');
         Route::post('claims/{claim}/reject', [ClaimController::class, 'reject'])->name('claims.reject');
     });
+
+// Pro dashboard: artists who own a profile.
+Route::middleware(['auth', EnsureUserIsActive::class])->prefix('pro')->name('pro.')->group(function () {
+    Route::get('dashboard', [ProDashboardController::class, 'index'])->name('dashboard');
+    Route::get('artists/{artist}/edit', [ProDashboardController::class, 'edit'])->name('artist.edit');
+    Route::put('artists/{artist}', [ProDashboardController::class, 'update'])->name('artist.update');
+});

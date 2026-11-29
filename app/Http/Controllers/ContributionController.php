@@ -36,6 +36,10 @@ class ContributionController extends Controller
             $song = Song::publiclyVisible()->with(['artists', 'currentLyric'])->where('slug', $slug)->firstOrFail();
         }
 
+        if ($artist = $request->query('artist')) {
+            $request->session()->flashInput(['artist_name' => $artist, 'rights_holder' => $artist]);
+        }
+
         return view('contribute.create', [
             'song' => $song,
             'languages' => Language::orderBy('name')->pluck('name', 'id'),
