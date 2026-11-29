@@ -91,6 +91,7 @@ Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':editor
         Route::resource('artists', AdminArtistController::class)->except('show');
         Route::post('artists/{artist}/merge', [AdminArtistController::class, 'merge'])->name('artists.merge');
         Route::resource('albums', AdminAlbumController::class)->except('show');
+        Route::post('genres/merge', [AdminGenreController::class, 'merge'])->name('genres.merge');
         Route::resource('genres', AdminGenreController::class)->only(['index', 'store', 'edit', 'update', 'destroy']);
         Route::resource('languages', AdminLanguageController::class)->only(['index', 'store', 'edit', 'update', 'destroy']);
         Route::get('media', [MediaController::class, 'index'])->name('media.index');
