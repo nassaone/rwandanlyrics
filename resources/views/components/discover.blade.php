@@ -34,7 +34,7 @@
                             <li>
                                 <a href="{{ route('artists.show', $item->slug) }}" class="flex items-center gap-2.5 rounded-full border border-line bg-page py-1.5 pl-1.5 pr-4 text-sm font-medium text-ink hover:bg-accent-50">
                                     <x-avatar :media="$item->image" :name="$item->name" size="size-9 text-sm" />
-                                    <span>{{ $item->name }}</span>
+                                    <span>{{ $item->name }}@if (! empty($item->claimed_by))<svg class="size-4 shrink-0 text-accent-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.7-9.3a1 1 0 00-1.4-1.4L9 10.6 7.7 9.3a1 1 0 00-1.4 1.4l2 2a1 1 0 001.4 0l4-4z" clip-rule="evenodd"/></svg><span class="sr-only">Verified</span>@endif</span>
                                 </a>
                             </li>
                         @endforeach
