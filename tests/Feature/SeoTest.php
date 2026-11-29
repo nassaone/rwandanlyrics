@@ -75,7 +75,7 @@ class SeoTest extends TestCase
             ->assertDontSee('future-song')->assertDontSee('noindex-song');
     }
 
-    public function test_artists_and_albums_need_a_visible_song_to_be_in_the_sitemap(): void
+    public function test_published_artists_and_albums_are_in_the_sitemap_even_without_songs(): void
     {
         $withSong = $this->artist('Has Songs', 'has-songs');
         $this->artist('No Songs', 'no-songs');
@@ -84,8 +84,8 @@ class SeoTest extends TestCase
         $this->song('Track', 'track', ['album_id' => $album->id], $withSong);
 
         Song::query()->each(fn ($s) => Lyric::factory()->for($s)->create());
-        $this->get('/sitemaps/artists-1.xml')->assertOk()->assertSee('/artists/has-songs', false)->assertDontSee('no-songs');
-        $this->get('/sitemaps/albums-1.xml')->assertOk()->assertSee('/albums/full-album', false)->assertDontSee('empty-album');
+        $this->get('/sitemaps/artists-1.xml')->assertOk()->assertSee('/artists/has-songs', false)->assertSee('/artists/no-songs', false);
+        $this->get('/sitemaps/albums-1.xml')->assertOk()->assertSee('/albums/full-album', false)->assertSee('/albums/empty-album', false);
     }
 
     public function test_unknown_sitemaps_are_404(): void
@@ -94,23 +94,23 @@ class SeoTest extends TestCase
         $this->get('/sitemaps/songs-9.xml')->assertNotFound();
     }
 
-    public function test_artist_page_without_visible_songs_is_noindex_but_still_viewable(): void
+    public function test_artist_page_without_visible_songs_is_still_indexable(): void
     {
         $empty = $this->artist('Empty One', 'empty-one');
         $full = $this->artist('Full One', 'full-one');
         $this->song('Hit', 'hit', [], $full);
 
-        $this->get('/artists/empty-one')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, follow');
+        $this->get('/artists/empty-one')->assertOk()->assertHeaderMissing('X-Robots-Tag');
         $this->get('/artists/full-one')->assertOk()->assertHeaderMissing('X-Robots-Tag');
     }
 
-    public function test_album_page_without_visible_songs_is_noindex(): void
+    public function test_album_page_without_visible_songs_is_still_indexable(): void
     {
         $empty = $this->album('Empty Album', 'empty-album');
         $full = $this->album('Full Album', 'full-album');
         $this->song('Track', 'track', ['album_id' => $full->id]);
 
-        $this->get('/albums/empty-album')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, follow');
+        $this->get('/albums/empty-album')->assertOk()->assertHeaderMissing('X-Robots-Tag');
         $this->get('/albums/full-album')->assertOk()->assertHeaderMissing('X-Robots-Tag');
     }
 

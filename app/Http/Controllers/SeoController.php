@@ -79,9 +79,9 @@ class SeoController extends Controller
     {
         return match ($type) {
             'songs' => Song::publiclyVisible()->where('songs.noindex', false),
-            'artists' => Artist::published()->where('artists.noindex', false)->whereHas('songs', fn ($q) => $q->publiclyVisible()),
-            'albums' => Album::published()->where('albums.noindex', false)->whereHas('songs', fn ($q) => $q->publiclyVisible()),
-            'genres' => Genre::whereHas('songs', fn ($q) => $q->publiclyVisible()),
+            'artists' => Artist::published()->where('artists.noindex', false),
+            'albums' => Album::published()->where('albums.noindex', false),
+            'genres' => Genre::query(),
         };
     }
 
