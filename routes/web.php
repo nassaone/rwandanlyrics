@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\ClaimController;
 use App\Http\Controllers\Admin\GenreController as AdminGenreController;
 use App\Http\Controllers\Admin\ImportController;
+use App\Http\Controllers\Admin\LyricRequestController as AdminLyricRequestController;
 use App\Http\Controllers\Admin\LanguageController as AdminLanguageController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\RedirectController;
@@ -27,6 +28,7 @@ use App\Http\Controllers\ContributionController;
 use App\Http\Controllers\GenreController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegalPageController;
+use App\Http\Controllers\LyricRequestController;
 use App\Http\Controllers\ProController;
 use App\Http\Controllers\ProDashboardController;
 use App\Http\Controllers\SearchController;
@@ -186,3 +188,13 @@ Route::middleware(['auth', EnsureUserIsActive::class])->prefix('pro')->name('pro
     Route::get('artists/{artist}/edit', [ProDashboardController::class, 'edit'])->name('artist.edit');
     Route::put('artists/{artist}', [ProDashboardController::class, 'update'])->name('artist.update');
 });
+
+// Request a lyric.
+Route::get('/request-lyric', [LyricRequestController::class, 'create'])->name('lyrics.request');
+Route::post('/request-lyric', [LyricRequestController::class, 'storeNew'])->middleware('throttle:5,60,lyric-request-new')->name('lyrics.request.store');
+Route::post('/songs/{slug}/request-lyrics', [LyricRequestController::class, 'store'])->middleware('throttle:20,60,lyric-request')->name('lyrics.request.song');
+Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':editor'])
+    ->prefix('admin')->name('admin.')->group(function () {
+        Route::get('lyric-requests', [AdminLyricRequestController::class, 'index'])->name('lyric-requests.index');
+        Route::delete('lyric-requests/{lyricRequest}', [AdminLyricRequestController::class, 'destroy'])->name('lyric-requests.destroy');
+    });

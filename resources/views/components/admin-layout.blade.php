@@ -8,6 +8,7 @@
         'Genres' => ['admin.genres.index', 'admin.genres.*'],
         'Languages' => ['admin.languages.index', 'admin.languages.*'],
         'Submissions' => ['admin.submissions.index', 'admin.submissions.*'],
+        'Lyric requests' => ['admin.lyric-requests.index', 'admin.lyric-requests.*'],
         'Analytics' => ['admin.analytics.index', 'admin.analytics.*'],
         'Media' => ['admin.media.index', 'admin.media.*'],
         'Redirects' => ['admin.redirects.index', 'admin.redirects.*'],

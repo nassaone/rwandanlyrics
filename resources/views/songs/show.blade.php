@@ -62,6 +62,17 @@
                         <p class="text-lg font-semibold">Lyrics are not available for this song yet</p>
                         <p class="mx-auto mt-2 max-w-md text-sm text-muted">Know the words? Add them. An editor reviews every submission, and your name is shown as the contributor once the lyrics are approved.</p>
                         <a href="{{ route('contribute.create', ['song' => $song->slug]) }}" class="mt-5 inline-flex min-h-11 items-center justify-center rounded-md bg-accent-600 px-5 py-2 text-sm font-medium text-on-accent hover:bg-accent-700">Add lyrics</a>
+                        <form method="post" action="{{ route('lyrics.request.song', $song->slug) }}" class="mt-3">
+                            @csrf
+                            <button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-page px-5 py-2 text-sm font-medium hover:bg-accent-50">Request these lyrics</button>
+                        </form>
+                        @php($asked = \App\Models\LyricRequest::where('song_id', $song->id)->count())
+                        @if ($asked > 0)
+                            <p class="mt-3 text-xs text-muted">{{ $asked === 1 ? '1 person has asked' : number_format($asked).' people have asked' }} for these lyrics.</p>
+                        @endif
+                        @if (session('lyric_request'))
+                            <p class="mt-3 text-sm font-medium" role="status">{{ session('lyric_request') }}</p>
+                        @endif
                     </div>
                 @endif
             </section>
