@@ -45,7 +45,7 @@ class SongsListTest extends TestCase
         $this->get(route('songs.index', ['genre' => 'gospel']))
             ->assertOk()
             ->assertSee('Praise Song')
-            ->assertDontSee('Street Song')
+            ->assertDontSeeOutsideDiscover('Street Song')
             ->assertSee('1 song in Gospel');
     }
 
@@ -60,7 +60,7 @@ class SongsListTest extends TestCase
         $this->get(route('songs.index', ['sort' => 'trending']))
             ->assertOk()
             ->assertSee('Hot Song')
-            ->assertDontSee('Quiet Song');
+            ->assertDontSeeOutsideDiscover('Quiet Song');
     }
 
     public function test_empty_trending_and_unknown_filters_are_handled(): void

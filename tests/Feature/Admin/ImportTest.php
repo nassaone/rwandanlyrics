@@ -160,4 +160,52 @@ class ImportTest extends TestCase
         $artists = $this->actingAs($admin)->get(route('admin.import.template', 'artists'))->assertOk();
         $this->assertStringContainsString('"Bruce Melodie",RW', $artists->streamedContent());
     }
+
+    public function test_existing_artist_gets_description_and_is_published_and_other_fields_stay(): void
+    {
+        $artist = \App\Models\Artist::create([
+            'name' => 'Bruce Melodie', 'status' => \App\Enums\PublicationStatus::Draft,
+            'verification_status' => 'unverified', 'country_code' => 'RW', 'website' => 'https://example.com',
+        ]);
+
+        $this->importCsv($this->admin(), "artist,description,country,website\n\"Bruce Melodie\",\"A Rwandan singer.\",,\n");
+
+        $artist->refresh();
+        $this->assertSame('A Rwandan singer.', $artist->bio);
+        $this->assertSame(\App\Enums\PublicationStatus::Published, $artist->status);
+        $this->assertNotNull($artist->published_at);
+        $this->assertSame('RW', $artist->country_code);
+        $this->assertSame('https://example.com', $artist->website);
+        $this->assertSame(1, \App\Models\Artist::query()->count());
+    }
+
+    public function test_existing_artist_without_a_description_is_not_published(): void
+    {
+        $artist = \App\Models\Artist::create([
+            'name' => 'Meddy', 'status' => \App\Enums\PublicationStatus::Draft, 'verification_status' => 'unverified',
+        ]);
+
+        $this->importCsv($this->admin(), "artist,description\n\"Meddy\",\n");
+
+        $this->assertSame(\App\Enums\PublicationStatus::Draft, $artist->fresh()->status);
+    }
+
+    public function test_new_artist_with_a_description_is_created_as_a_draft_with_the_bio(): void
+    {
+        $this->importCsv($this->admin(), "artist,description\n\"Kenny Sol\",\"Sings R&B.\"\n");
+
+        $artist = \App\Models\Artist::query()->where('name', 'Kenny Sol')->firstOrFail();
+        $this->assertSame('Sings R&B.', $artist->bio);
+        $this->assertSame(\App\Enums\PublicationStatus::Draft, $artist->status);
+    }
+
+    public function test_preview_counts_artists_to_update(): void
+    {
+        \App\Models\Artist::create(['name' => 'Riderman', 'status' => \App\Enums\PublicationStatus::Draft, 'verification_status' => 'unverified']);
+
+        $plan = app(\App\Services\CsvImporter::class)->plan("artist,description\n\"Riderman\",\"A rapper.\"\n");
+
+        $this->assertSame(1, $plan['summary']['updated_artists']);
+        $this->assertSame('update_artist', $plan['rows'][0]['action']);
+    }
 }

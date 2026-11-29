@@ -93,8 +93,8 @@ class SearchTest extends TestCase
     {
         $this->song('Plain Title', 'plain-title');
 
-        $this->get('/search?q=%25%25')->assertOk()->assertDontSee('Plain Title')->assertSee('No results');
-        $this->get('/search?q=__')->assertOk()->assertDontSee('Plain Title');
+        $this->get('/search?q=%25%25')->assertOk()->assertDontSeeOutsideDiscover('Plain Title')->assertSee('No results');
+        $this->get('/search?q=__')->assertOk()->assertDontSeeOutsideDiscover('Plain Title');
     }
 
     public function test_very_long_queries_do_not_break_the_page(): void

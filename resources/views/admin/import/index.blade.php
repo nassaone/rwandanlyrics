@@ -15,9 +15,11 @@
             </ol>
             <p class="text-sm text-muted">Columns: <code>artist</code> (required), <code>title</code>, <code>youtube_url</code>, <code>album</code>, <code>genre</code>, <code>language</code>, <code>release_date</code>, <code>featured_artists</code>, <code>lyrics</code>. Separate several genres or featured artists with <code>;</code>. A row with an artist and no title only creates the artist. Up to {{ $maxRows }} rows per file.</p>
             <p class="text-sm text-muted">Only fill the <code>lyrics</code> column for lyrics you are allowed to publish. Imported songs always start with rights status "unknown" and must be reviewed.</p>
+            <p class="text-sm text-muted"><strong>Update existing artists:</strong> upload a file with the columns <code>artist</code>, <code>description</code>, <code>country</code> and <code>website</code> and no <code>title</code>. An artist that already exists gets the new description and is <strong>published</strong>. Empty cells keep what is already saved. A name that does not exist yet is created as a draft. Write descriptions in your own words.</p>
             <p class="flex flex-wrap gap-3 text-sm">
                 <a class="text-accent-600 hover:underline" href="{{ route('admin.import.template', 'songs') }}">Download song template</a>
                 <a class="text-accent-600 hover:underline" href="{{ route('admin.import.template', 'artists') }}">Download starter list of Rwandan artists</a>
+                <a class="text-accent-600 hover:underline" href="{{ route('admin.import.template', 'artist-descriptions') }}">Download artist description template</a>
             </p>
         </section>
 

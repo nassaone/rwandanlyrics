@@ -29,7 +29,7 @@ class DiscoverSectionsTest extends TestCase
         return $song;
     }
 
-    private function seed(): array
+    private function seedSections(): array
     {
         $rock = Genre::forceCreate(['name' => 'Rock', 'slug' => 'rock']);
         $a = $this->artist('Lead Artist', 'lead-artist');
@@ -42,7 +42,7 @@ class DiscoverSectionsTest extends TestCase
 
     public function test_public_pages_have_a_keep_exploring_block_but_the_home_page_does_not(): void
     {
-        $this->seed();
+        $this->seedSections();
 
         $this->get('/artists/lead-artist')->assertOk()
             ->assertSee('Keep exploring')->assertSee('Song Two')->assertSee('Other Band');
@@ -51,7 +51,7 @@ class DiscoverSectionsTest extends TestCase
 
     public function test_artist_page_shows_similar_artists_and_more_lyrics(): void
     {
-        $this->seed();
+        $this->seedSections();
 
         $this->get('/artists/lead-artist')->assertOk()
             ->assertSee('Similar artists')->assertSee('More lyrics you may like');
@@ -59,14 +59,14 @@ class DiscoverSectionsTest extends TestCase
 
     public function test_genre_page_shows_top_artists(): void
     {
-        $this->seed();
+        $this->seedSections();
 
         $this->get('/genres/rock')->assertOk()->assertSee('Top artists in Rock')->assertSee('Lead Artist');
     }
 
     public function test_unpublished_content_never_appears_in_the_blocks(): void
     {
-        [$rock, $a] = $this->seed();
+        [$rock, $a] = $this->seedSections();
         $ghost = $this->artist('Ghost Band', 'ghost-band', 'draft');
         $this->song('Hidden Draft', 'hidden-draft', $ghost, $rock, 'draft');
 

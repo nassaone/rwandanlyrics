@@ -33,6 +33,8 @@ class CsvImporter
         'featured_artists' => ['featured_artists', 'featured', 'feat', 'ft'],
         'lyrics' => ['lyrics', 'lyric'],
         'country' => ['country', 'country_code'],
+        'description' => ['description', 'bio', 'biography', 'about', 'artist_description'],
+        'website' => ['website', 'artist_website'],
     ];
 
     /** @return array{rows: list<array<string,string>>, ignored: list<string>} */
@@ -113,6 +115,7 @@ class CsvImporter
         $artistIds = Artist::query()->pluck('id', 'normalized_name')->all();
         $genreNames = Genre::query()->pluck('name')->map(fn ($n) => Str::lower($n))->flip()->all();
         $newArtists = [];
+        $updatedArtists = [];
         $newGenres = [];
         $existingTitles = [];
         $seenSongs = [];
@@ -145,13 +148,39 @@ class CsvImporter
             $country = $row['country'] ?? '';
 
             if ($item['title'] === '') {
-                if ($artistExists || isset($newArtists[$norm])) {
+                $description = mb_substr($row['description'] ?? '', 0, 10000);
+                $website = $row['website'] ?? '';
+                if ($website !== '' && ! filter_var($website, FILTER_VALIDATE_URL)) {
+                    $item['warnings'][] = 'The website is not a valid link; ignored.';
+                    $website = '';
+                }
+                $countryCode = preg_match('/^[A-Za-z]{2}$/', $country) ? strtoupper($country) : '';
+                if ($country !== '' && $countryCode === '') {
+                    $item['warnings'][] = 'The country must be a 2-letter code like RW; ignored.';
+                }
+                $artistData = ['country' => $countryCode, 'bio' => $description, 'website' => $website];
+
+                if ($artistExists && $description !== '' && ! isset($updatedArtists[$norm])) {
+                    $current = Artist::query()->find($artistIds[$norm], ['id', 'status', 'bio']);
+                    $item['action'] = 'update_artist';
+                    $item['data'] = $artistData;
+                    $updatedArtists[$norm] = true;
+                    $item['notes'][] = 'Existing artist: description '.(filled($current?->bio) ? 'replaced' : 'added').'.';
+                    $item['notes'][] = $current?->status === PublicationStatus::Published ? 'Already published.' : 'Will be published.';
+                    if ($countryCode !== '') {
+                        $item['notes'][] = 'Country set to '.$countryCode.'.';
+                    }
+                    if ($website !== '') {
+                        $item['notes'][] = 'Website updated.';
+                    }
+                    $item['notes'][] = 'Everything else stays as it is.';
+                } elseif ($artistExists || isset($newArtists[$norm]) || isset($updatedArtists[$norm])) {
                     $item['action'] = 'skip';
-                    $item['notes'][] = 'Artist already exists.';
+                    $item['notes'][] = isset($updatedArtists[$norm]) ? 'This artist is already updated by an earlier row.' : 'Artist already exists. Add a description to update and publish it.';
                 } else {
                     $item['action'] = 'artist';
                     $item['notes'][] = 'New artist.';
-                    $item['data'] = ['country' => $country];
+                    $item['data'] = $artistData;
                     $newArtists[$norm] = $item['artist'];
                 }
                 $out[] = $item;
@@ -274,6 +303,7 @@ class CsvImporter
                 'songs' => $count('song'),
                 'artist_rows' => $count('artist'),
                 'new_artists' => count($newArtists),
+                'updated_artists' => $count('update_artist'),
                 'new_genres' => count($newGenres),
                 'skipped' => $count('skip'),
                 'errors' => $count('error'),
@@ -286,13 +316,21 @@ class CsvImporter
     public function execute(string $contents, User $actor): array
     {
         $plan = $this->plan($contents);
-        $created = ['artists' => 0, 'songs' => 0, 'genres' => 0];
+        $created = ['artists' => 0, 'songs' => 0, 'genres' => 0, 'updated' => 0];
         $songs = app(SongService::class);
 
         DB::transaction(function () use ($plan, $actor, &$created, $songs) {
             foreach ($plan['rows'] as $row) {
                 if ($row['action'] === 'artist') {
-                    $this->artistId($row['artist'], $row['data']['country'] ?? null, $actor, $created);
+                    $this->artistId($row['artist'], $row['data']['country'] ?? null, $actor, $created, [
+                        'bio' => $row['data']['bio'] ?? null,
+                        'website' => $row['data']['website'] ?? null,
+                    ]);
+
+                    continue;
+                }
+                if ($row['action'] === 'update_artist') {
+                    $this->updateArtist($row['artist'], $row['data'], $actor, $created);
 
                     continue;
                 }
@@ -337,7 +375,7 @@ class CsvImporter
         ];
     }
 
-    private function artistId(string $name, ?string $country, User $actor, array &$created): int
+    private function artistId(string $name, ?string $country, User $actor, array &$created, array $extra = []): int
     {
         $id = Artist::query()->where('normalized_name', Artist::normalize($name))->value('id');
         if ($id) {
@@ -348,12 +386,44 @@ class CsvImporter
         if ($country !== null && preg_match('/^[A-Za-z]{2}$/', $country)) {
             $attributes['country_code'] = strtoupper($country);
         }
+        foreach (['bio', 'website'] as $field) {
+            if (filled($extra[$field] ?? null)) {
+                $attributes[$field] = $extra[$field];
+            }
+        }
 
         $artist = Artist::create($attributes);
         AuditLogger::record('artist.created', $artist, ['source' => 'import'], $actor);
         $created['artists']++;
 
         return (int) $artist->id;
+    }
+
+    /** Updates an existing artist: new description, published, everything else kept unless the CSV has a value. */
+    private function updateArtist(string $name, array $d, User $actor, array &$created): void
+    {
+        $artist = Artist::query()->where('normalized_name', Artist::normalize($name))->first();
+        if (! $artist) {
+            return;
+        }
+
+        if (($d['bio'] ?? '') !== '') {
+            $artist->bio = $d['bio'];
+        }
+        if (($d['country'] ?? '') !== '') {
+            $artist->country_code = $d['country'];
+        }
+        if (($d['website'] ?? '') !== '') {
+            $artist->website = $d['website'];
+        }
+        $artist->status = PublicationStatus::Published;
+        if ($artist->published_at === null || $artist->published_at->isFuture()) {
+            $artist->published_at = now();
+        }
+        $artist->save();
+
+        AuditLogger::record('artist.updated', $artist, ['source' => 'import'], $actor);
+        $created['updated']++;
     }
 
     private function genreId(string $name, array &$created): int

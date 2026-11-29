@@ -159,7 +159,7 @@ Route::get('/ads.txt', AdsTxtController::class)->name('ads-txt');
 Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':admin'])
     ->prefix('admin')->name('admin.')->group(function () {
         Route::get('import', [ImportController::class, 'index'])->name('import.index');
-        Route::get('import/template/{kind}', [ImportController::class, 'template'])->whereIn('kind', ['songs', 'artists'])->name('import.template');
+        Route::get('import/template/{kind}', [ImportController::class, 'template'])->whereIn('kind', ['songs', 'artists', 'artist-descriptions'])->name('import.template');
         Route::post('import/preview', [ImportController::class, 'preview'])->name('import.preview');
         Route::post('import/commit', [ImportController::class, 'commit'])->name('import.commit');
     });

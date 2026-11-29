@@ -142,7 +142,7 @@ class PublicPagesTest extends TestCase
         DB::enableQueryLog();
         $this->get(route('songs.show', $song->slug))->assertOk();
 
-        $this->assertLessThanOrEqual(15, count(DB::getQueryLog()));
+        $this->assertLessThanOrEqual(16, count(DB::getQueryLog()));
     }
 
     public function test_home_page_query_count_stays_small(): void

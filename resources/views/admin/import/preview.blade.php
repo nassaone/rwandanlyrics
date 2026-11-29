@@ -4,7 +4,7 @@
         <h1 class="text-2xl font-bold">Preview import</h1>
 
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            @foreach ([['Songs to create', $s['songs']], ['New artists', $s['new_artists']], ['New genres', $s['new_genres']], ['Skipped (already exist)', $s['skipped']], ['Rows with errors', $s['errors']], ['Warnings', $s['warnings']]] as [$label, $value])
+            @foreach ([['Songs to create', $s['songs']], ['New artists', $s['new_artists']], ['Artists to update', $s['updated_artists']], ['New genres', $s['new_genres']], ['Skipped (already exist)', $s['skipped']], ['Rows with errors', $s['errors']], ['Warnings', $s['warnings']]] as [$label, $value])
                 <div class="rounded-xl border border-line bg-surface p-4">
                     <div class="text-2xl font-bold">{{ $value }}</div>
                     <div class="text-sm text-muted">{{ $label }}</div>
@@ -16,14 +16,14 @@
             <p class="text-sm text-muted">These columns are not used and were ignored: {{ implode(', ', $plan['ignored']) }}.</p>
         @endif
 
-        <p class="text-sm">Everything is saved as a <strong>draft</strong> with rights status "unknown". Rows with errors are skipped.</p>
+        <p class="text-sm">Everything is saved as a <strong>draft</strong> with rights status "unknown". Rows with errors are skipped. Existing artists with a description are updated and published.</p>
 
         <div class="flex flex-wrap items-center gap-3">
-            @if ($s['songs'] + $s['artist_rows'] > 0)
+            @if ($s['songs'] + $s['artist_rows'] + $s['updated_artists'] > 0)
                 <form method="post" action="{{ route('admin.import.commit') }}">
                     @csrf
                     <input type="hidden" name="token" value="{{ $token }}">
-                    <button type="submit" class="inline-flex min-h-11 items-center rounded-full bg-accent-600 px-5 font-medium text-on-accent hover:bg-accent-700">Import {{ $s['songs'] }} {{ \Illuminate\Support\Str::plural('song', $s['songs']) }} and {{ $s['new_artists'] }} {{ \Illuminate\Support\Str::plural('artist', $s['new_artists']) }}</button>
+                    <button type="submit" class="inline-flex min-h-11 items-center rounded-full bg-accent-600 px-5 font-medium text-on-accent hover:bg-accent-700">Import {{ $s['songs'] }} {{ \Illuminate\Support\Str::plural('song', $s['songs']) }} and {{ $s['new_artists'] }} {{ \Illuminate\Support\Str::plural('artist', $s['new_artists']) }}@if ($s['updated_artists'] > 0) and update {{ $s['updated_artists'] }} {{ \Illuminate\Support\Str::plural('artist', $s['updated_artists']) }}@endif</button>
                 </form>
             @else
                 <p class="font-medium">Nothing new to import.</p>
@@ -46,6 +46,7 @@
                                 @switch($row['action'])
                                     @case('song')<span class="rounded px-2 py-0.5 text-xs font-medium bg-accent-100 text-accent-700">Create song</span>@break
                                     @case('artist')<span class="rounded px-2 py-0.5 text-xs font-medium bg-accent-100 text-accent-700">Create artist</span>@break
+                                    @case('update_artist')<span class="rounded px-2 py-0.5 text-xs font-medium bg-sun text-on-sun">Update artist</span>@break
                                     @case('skip')<span class="rounded border border-line px-2 py-0.5 text-xs text-muted">Skip</span>@break
                                     @default<span class="rounded px-2 py-0.5 text-xs font-medium bg-ink text-page">Error</span>
                                 @endswitch

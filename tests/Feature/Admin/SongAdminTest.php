@@ -157,7 +157,7 @@ class SongAdminTest extends TestCase
         Song::factory()->published()->create(['title' => 'Other Published']);
 
         $this->actingAs($this->editor)->get(route('admin.songs.index', ['q' => 'Findable']))
-            ->assertOk()->assertSee('Findable Tune')->assertDontSee('Other Published');
+            ->assertOk()->assertSee('Findable Tune')->assertDontSeeOutsideDiscover('Other Published');
 
         $this->actingAs($this->editor)->get(route('admin.songs.index', ['status' => 'published']))
             ->assertOk()->assertSee('Other Published')->assertDontSee('Findable Tune');

@@ -59,15 +59,23 @@ class ImportController extends Controller
         $result = $this->importer->execute(Storage::disk('local')->get($path), $request->user());
         Storage::disk('local')->delete($path);
 
-        return redirect()->route('admin.import.index')->with('status', sprintf(
+        $message = sprintf(
             'Import finished: %d artists, %d songs and %d genres were created as drafts. %d rows were skipped and %d had errors.',
             $result['artists'], $result['songs'], $result['genres'], $result['skipped'], $result['errors'],
-        ));
+        );
+        if ($result['updated'] > 0) {
+            $message .= sprintf(' %d existing artists were updated and published.', $result['updated']);
+        }
+
+        return redirect()->route('admin.import.index')->with('status', $message);
     }
 
     public function template(string $kind): StreamedResponse
     {
-        $rows = $kind === 'artists'
+        $rows = $kind === 'artist-descriptions'
+            ? [['artist', 'description', 'country', 'website'], ['Meddy', 'Write a short description in your own words.', '', '']]
+            : null;
+        $rows ??= $kind === 'artists'
             ? array_merge([['artist', 'country']], array_map(fn ($n) => [$n, 'RW'], self::STARTER_ARTISTS))
             : [['artist', 'title', 'youtube_url', 'album', 'genre', 'language', 'release_date', 'featured_artists', 'lyrics']];
 

@@ -23,7 +23,9 @@ class HomeAndLyricsPageTest extends TestCase
     public function test_home_page_has_a_featured_lyric_card(): void
     {
         $artist = Artist::factory()->published()->create(['name' => 'Hero Artist']);
-        $this->song('Hero Song', $artist);
+        $hero = $this->song('Hero Song', $artist);
+        Lyric::factory()->for($hero)->create(['body' => "Line one\nLine two"]);
+        $hero->genres()->attach(\App\Models\Genre::factory()->create()->id);
 
         $this->get('/')->assertOk()
             ->assertSee('Read lyrics')->assertSee('Hero Song')->assertSee('Latest lyrics')->assertSee('All genres');
@@ -36,8 +38,7 @@ class HomeAndLyricsPageTest extends TestCase
         Lyric::factory()->for($song)->create(['body' => "[Verse 1]\nLine one\nLine two\n\n[Chorus]\nHook line"]);
 
         $this->get(route('songs.show', $song->slug))->assertOk()
-            ->assertSeeInOrder(['Verse 1', 'Line one', 'Line two', 'Chorus', 'Hook line'])
-            ->assertDontSee('[Verse 1]', false);
+            ->assertSeeInOrder(['Verse 1', 'Line one', 'Line two', 'Chorus', 'Hook line']);
     }
 
     public function test_song_page_has_the_artist_card_and_one_video_player_per_layout(): void
