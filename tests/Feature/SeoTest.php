@@ -61,7 +61,7 @@ class SeoTest extends TestCase
     {
         $this->song('Visible Song', 'visible-song');
         $this->song('Draft Song', 'draft-song', ['status' => 'draft', 'published_at' => null]);
-        $this->song('Unlicensed Song', 'unlicensed-song', ['rights_status' => 'unknown']);
+        $this->song('Unlicensed Song', 'unlicensed-song', ['rights_status' => 'removed']);
         $this->song('Future Song', 'future-song', ['published_at' => now()->addDay()]);
         $this->song('Noindex Song', 'noindex-song', ['noindex' => true]);
 

@@ -12,7 +12,7 @@ class SongVisibilityTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_only_published_live_and_authorized_songs_are_publicly_visible(): void
+    public function test_only_published_live_songs_that_are_not_taken_down_are_publicly_visible(): void
     {
         Song::factory()->published()->create(['title' => 'Good']);
         Song::factory()->create(['title' => 'Draft']);
@@ -23,6 +23,6 @@ class SongVisibilityTest extends TestCase
         Song::factory()->published()->create(['title' => 'Scheduled', 'status' => PublicationStatus::Scheduled]);
         Song::factory()->published()->create(['title' => 'Archived', 'status' => PublicationStatus::Archived]);
 
-        $this->assertSame(['Good'], Song::publiclyVisible()->pluck('title')->all());
+        $this->assertEqualsCanonicalizing(['Good', 'Unknown rights'], Song::publiclyVisible()->pluck('title')->all());
     }
 }

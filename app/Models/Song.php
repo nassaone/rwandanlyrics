@@ -45,14 +45,14 @@ class Song extends Model
     }
 
     /**
-     * The single rule for what the public may see: published, already live, and rights-authorized.
+     * The single rule for what the public may see: published, already live, and not taken down (rights Restricted or Removed).
      * Use this in every public page, search, sitemap and future API.
      */
     public function scopePubliclyVisible(Builder $query): Builder
     {
         return $query->where('songs.status', PublicationStatus::Published->value)
             ->where('songs.published_at', '<=', now())
-            ->where('songs.rights_status', RightsStatus::Authorized->value);
+            ->whereNotIn('songs.rights_status', [RightsStatus::Restricted->value, RightsStatus::Removed->value]);
     }
 
     public function album(): BelongsTo

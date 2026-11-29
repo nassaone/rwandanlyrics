@@ -7,7 +7,7 @@
             <div class="min-w-0">
                 <h1 class="text-4xl font-extrabold tracking-tight sm:text-6xl">Rwandan lyrics</h1>
                 <div class="mt-4 flex h-1.5 w-24 overflow-hidden rounded-full" aria-hidden="true"><span class="flex-1 bg-accent-600"></span><span class="flex-1 bg-sun"></span><span class="flex-1 bg-sky"></span></div>
-                <p class="mt-4 max-w-xl text-lg text-muted">Find the lyrics to Rwandan songs by artist, album and genre. Only authorized lyrics are published here.</p>
+                <p class="mt-4 max-w-xl text-lg text-muted">Find the lyrics to Rwandan songs by artist, album and genre.</p>
                 <div class="mt-6 max-w-xl"><x-search-form /></div>
                 <p class="mt-3 flex flex-wrap gap-x-6 text-sm font-medium">
                     <a href="{{ route('songs.index') }}" class="inline-flex min-h-11 items-center text-accent-600 hover:underline">Browse all lyrics</a>

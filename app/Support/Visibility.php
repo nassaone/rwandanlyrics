@@ -14,6 +14,6 @@ class Visibility
         return $song->status === PublicationStatus::Published
             && $song->published_at !== null
             && $song->published_at->lte(now())
-            && $song->rights_status === RightsStatus::Authorized;
+            && ! in_array($song->rights_status, [RightsStatus::Restricted, RightsStatus::Removed], true);
     }
 }

@@ -47,7 +47,7 @@ class SearchTest extends TestCase
     {
         $this->song('Umuriro Wanjye', 'umuriro-wanjye');
         $this->song('Umuriro Draft', 'umuriro-draft', ['status' => 'draft', 'published_at' => null]);
-        $this->song('Umuriro Unlicensed', 'umuriro-unlicensed', ['rights_status' => 'unknown']);
+        $this->song('Umuriro Unlicensed', 'umuriro-unlicensed', ['rights_status' => 'restricted']);
         $this->song('Umuriro Future', 'umuriro-future', ['published_at' => now()->addDay()]);
 
         $this->get('/search?q=umuriro')->assertOk()

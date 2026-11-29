@@ -158,7 +158,7 @@ class SongController extends Controller
         return Song::query()
             ->when($q !== '', fn ($query) => $query->where('title', 'like', '%'.$q.'%'))
             ->when(PublicationStatus::tryFrom((string) $request->input('status')), fn ($query, $status) => $query->where('status', $status->value))
-            ->when($filter === 'rights_blocked', fn ($query) => $query->where('status', 'published')->where('rights_status', '!=', 'authorized'))
+            ->when($filter === 'rights_blocked', fn ($query) => $query->where('status', 'published')->whereIn('rights_status', ['restricted', 'removed']))
             ->when($filter === 'no_lyrics', fn ($query) => $query->where('status', 'published')->whereDoesntHave('currentLyric'))
             ->when($filter === 'needs_lyrics', fn ($query) => $query->whereDoesntHave('currentLyric'));
     }

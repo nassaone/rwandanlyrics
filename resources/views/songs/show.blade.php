@@ -3,8 +3,8 @@
 @php($viewCount = app(\App\Services\ViewStats::class)->songViews($song->id))
 <x-layouts.app
     :title="$song->seo_title ?: $song->title.' lyrics'.($artistNames ? ' - '.$artistNames : '')"
-    :description="$song->seo_description ?: ('Lyrics of '.$song->title.($artistNames ? ' by '.$artistNames : '').' on Vocal Vibes Nation.')"
-    :robots="($song->noindex || ! $song->currentLyric) ? 'noindex,follow' : 'index,follow'"
+    :description="$song->seo_description ?: (($song->currentLyric ? 'Lyrics of ' : 'Watch and add the lyrics of ').$song->title.($artistNames ? ' by '.$artistNames : '').' on Vocal Vibes Nation.')"
+    :robots="$song->noindex ? 'noindex,follow' : 'index,follow'"
     :og-image="route('social.song', $song->slug)">
     @push('head')
         <x-json-ld :data="\App\Support\SeoSchema::song($song)" />

@@ -74,14 +74,14 @@ class SeoController extends Controller
         return $this->xml('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.$urls.'</urlset>');
     }
 
-    /** Only publicly visible, indexable content. Artists/albums need at least one visible song. */
+    /** Everything publicly visible and not marked noindex. Artists/albums need at least one visible song. */
     private function query(string $type)
     {
         return match ($type) {
-            'songs' => Song::publiclyVisible()->where('songs.noindex', false)->whereHas('currentLyric'),
-            'artists' => Artist::published()->where('artists.noindex', false)->whereHas('songs', fn ($q) => $q->publiclyVisible()->whereHas('currentLyric')),
-            'albums' => Album::published()->where('albums.noindex', false)->whereHas('songs', fn ($q) => $q->publiclyVisible()->whereHas('currentLyric')),
-            'genres' => Genre::whereHas('songs', fn ($q) => $q->publiclyVisible()->whereHas('currentLyric')),
+            'songs' => Song::publiclyVisible()->where('songs.noindex', false),
+            'artists' => Artist::published()->where('artists.noindex', false)->whereHas('songs', fn ($q) => $q->publiclyVisible()),
+            'albums' => Album::published()->where('albums.noindex', false)->whereHas('songs', fn ($q) => $q->publiclyVisible()),
+            'genres' => Genre::whereHas('songs', fn ($q) => $q->publiclyVisible()),
         };
     }
 

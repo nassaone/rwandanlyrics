@@ -176,7 +176,7 @@ class SongAdminTest extends TestCase
         $viaHelper = Song::all()->filter(fn ($song) => Visibility::isLive($song))->pluck('id')->sort()->values()->all();
 
         $this->assertSame($viaScope, $viaHelper);
-        $this->assertCount(1, $viaScope);
+        $this->assertCount(2, $viaScope);
     }
 
     public function test_dashboard_shows_real_counts_and_warnings(): void
@@ -184,7 +184,7 @@ class SongAdminTest extends TestCase
         Song::factory()->published()->count(2)->create();
         Song::factory()->create(['status' => 'draft']);
         Song::factory()->create(['status' => 'pending_review']);
-        Song::factory()->published()->create(['rights_status' => 'unknown']);
+        Song::factory()->published()->create(['rights_status' => 'removed']);
         Artist::factory()->count(3)->create();
 
         $this->actingAs($this->editor)->get(route('admin.dashboard'))->assertOk()

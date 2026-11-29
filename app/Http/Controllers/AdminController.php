@@ -22,7 +22,7 @@ class AdminController extends Controller
         ];
 
         $warnings = [
-            'rights_blocked' => Song::where('status', 'published')->where('rights_status', '!=', 'authorized')->count(),
+            'rights_blocked' => Song::where('status', 'published')->whereIn('rights_status', ['restricted', 'removed'])->count(),
             'no_lyrics' => Song::where('status', 'published')->whereDoesntHave('currentLyric')->count(),
         ];
 

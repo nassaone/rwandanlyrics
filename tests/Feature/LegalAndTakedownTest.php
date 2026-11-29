@@ -68,10 +68,10 @@ class LegalAndTakedownTest extends TestCase
             ->assertSee('/takedown', false)->assertSee('/report-lyrics-errors', false);
     }
 
-    public function test_songs_without_authorized_rights_vanish_from_page_search_and_sitemap(): void
+    public function test_removed_and_restricted_songs_vanish_from_page_search_and_sitemap(): void
     {
         $this->song('Vanish Control', 'vanish-control');
-        foreach (['removed', 'restricted', 'pending', 'unknown'] as $status) {
+        foreach (['removed', 'restricted'] as $status) {
             $this->song('Vanish '.ucfirst($status), 'vanish-'.$status, ['rights_status' => $status]);
         }
 
@@ -79,7 +79,7 @@ class LegalAndTakedownTest extends TestCase
         $search = $this->get('/search?q=vanish')->assertOk()->assertSee('Vanish Control');
         $sitemap = $this->get('/sitemaps/songs-1.xml')->assertOk()->assertSee('vanish-control', false);
 
-        foreach (['removed', 'restricted', 'pending', 'unknown'] as $status) {
+        foreach (['removed', 'restricted'] as $status) {
             $this->get('/songs/vanish-'.$status)->assertNotFound();
             $search->assertDontSee('Vanish '.ucfirst($status));
             $sitemap->assertDontSee('vanish-'.$status, false);

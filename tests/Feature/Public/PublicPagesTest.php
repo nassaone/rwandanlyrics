@@ -31,7 +31,7 @@ class PublicPagesTest extends TestCase
     {
         $this->visibleSong(['title' => 'Visible Song']);
         Song::factory()->create(['title' => 'Hidden Draft']);
-        Song::factory()->published()->create(['title' => 'Hidden Rights', 'rights_status' => RightsStatus::Unknown]);
+        Song::factory()->published()->create(['title' => 'Hidden Rights', 'rights_status' => RightsStatus::Restricted]);
         Song::factory()->published()->create(['title' => 'Removed Song', 'rights_status' => RightsStatus::Removed]);
 
         $this->get('/')->assertOk()
@@ -58,7 +58,7 @@ class PublicPagesTest extends TestCase
     public function test_songs_that_are_not_publicly_visible_return_404(): void
     {
         $draft = Song::factory()->create();
-        $unknown = Song::factory()->published()->create(['rights_status' => RightsStatus::Unknown]);
+        $unknown = Song::factory()->published()->create(['rights_status' => RightsStatus::Restricted]);
         $removed = Song::factory()->published()->create(['rights_status' => RightsStatus::Removed]);
         $archived = Song::factory()->published()->create(['status' => PublicationStatus::Archived]);
 

@@ -45,10 +45,9 @@
                 <input type="hidden" name="scope" :value="scope">
                 <div class="mt-3 flex flex-wrap gap-2">
                     <button type="submit" name="action" value="publish" class="min-h-11 rounded-md bg-accent-600 px-4 py-2 text-sm font-medium text-on-accent">Publish + Authorize</button>
-                    <button type="submit" name="action" value="authorize" class="min-h-11 rounded-md border border-line px-4 py-2 text-sm hover:bg-page">Authorize rights only</button>
                     <button type="submit" name="action" value="unpublish" class="min-h-11 rounded-md border border-line px-4 py-2 text-sm hover:bg-page">Move to draft</button>
                 </div>
-                <p class="mt-2 text-xs text-muted">Songs without lyrics go live too, but stay hidden from Google until lyrics are added. Authorize only songs whose lyrics you have the right to publish.</p>
+                <p class="mt-2 text-xs text-muted">Songs go live and can be found on Google even before lyrics are added. To take a song down, set its rights status to Removed.</p>
             </div>
         @endif
 

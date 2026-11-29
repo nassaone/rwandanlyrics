@@ -59,7 +59,7 @@ class SocialCardTest extends TestCase
 
     public function test_songs_that_are_not_public_have_no_card(): void
     {
-        $hidden = $this->song('Hidden Song', ['rights_status' => 'unknown']);
+        $hidden = $this->song('Hidden Song', ['rights_status' => 'removed']);
 
         $this->get(route('social.song', $hidden->slug))->assertNotFound();
         $this->get('/social/songs/does-not-exist.png')->assertNotFound();
