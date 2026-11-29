@@ -38,6 +38,7 @@
     @if ($banner = app(\App\Services\SettingsService::class)->value('maintenance_banner'))
         <div role="status" class="bg-sun px-4 py-2 text-center text-sm font-medium text-on-sun">{{ $banner }}</div>
     @endif
+    <x-pro-bar />
 
     <header class="sticky top-0 z-30 border-b border-line bg-page/95 backdrop-blur" x-data="{ open: false }" @keydown.escape.window="open = false">
         <div class="flex h-1" aria-hidden="true"><span class="flex-1 bg-accent-600"></span><span class="flex-1 bg-sun"></span><span class="flex-1 bg-sky"></span></div>

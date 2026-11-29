@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AlbumController as AdminAlbumController;
 use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Admin\ArtistController as AdminArtistController;
 use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\ClaimController;
 use App\Http\Controllers\Admin\GenreController as AdminGenreController;
 use App\Http\Controllers\Admin\ImportController;
 use App\Http\Controllers\Admin\LanguageController as AdminLanguageController;
@@ -26,6 +27,7 @@ use App\Http\Controllers\ContributionController;
 use App\Http\Controllers\GenreController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegalPageController;
+use App\Http\Controllers\ProController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SocialCardController;
@@ -162,4 +164,17 @@ Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':admin'
         Route::get('import/template/{kind}', [ImportController::class, 'template'])->whereIn('kind', ['songs', 'artists', 'artist-descriptions'])->name('import.template');
         Route::post('import/preview', [ImportController::class, 'preview'])->name('import.preview');
         Route::post('import/commit', [ImportController::class, 'commit'])->name('import.commit');
+    });
+
+// Vocal Vibes Nation Pro: artists claim their profile.
+Route::get('/pro', [ProController::class, 'index'])->name('pro.index');
+Route::middleware(['auth', EnsureUserIsActive::class])->group(function () {
+    Route::get('/pro/claim', [ProController::class, 'claimForm'])->name('pro.claim');
+    Route::post('/pro/claim', [ProController::class, 'claimStore'])->middleware('throttle:10,60,claim')->name('pro.claim.store');
+});
+Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':admin'])
+    ->prefix('admin')->name('admin.')->group(function () {
+        Route::get('claims', [ClaimController::class, 'index'])->name('claims.index');
+        Route::post('claims/{claim}/approve', [ClaimController::class, 'approve'])->name('claims.approve');
+        Route::post('claims/{claim}/reject', [ClaimController::class, 'reject'])->name('claims.reject');
     });
