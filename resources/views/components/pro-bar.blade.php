@@ -1,4 +1,4 @@
-@unless (request()->routeIs('pro.*'))
+@unless (request()->routeIs('pro.*') || \App\Support\ProAccess::ownsArtist())
     <div data-pro-bar x-data="{ show: (() => { try { return localStorage.getItem('vvn-pro-bar') !== '1'; } catch (e) { return true; } })() }" x-show="show" x-cloak class="bg-ink text-page">
         <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2 text-sm sm:px-6">
             <p class="min-w-0"><span class="font-semibold">Vocal Vibes Nation Pro</span> is free for artists. <a href="{{ route('pro.index') }}" class="font-semibold underline underline-offset-2">Claim your profile</a></p>

@@ -4,11 +4,16 @@
 <a href="{{ route('artists.index') }}" class="{{ $link }}">Artists</a>
 <a href="{{ route('albums.index') }}" class="{{ $link }}">Albums</a>
 <a href="{{ route('genres.index') }}" class="{{ $link }}">Genres</a>
+@guest
+    <a href="{{ route('pro.index') }}" class="{{ $link }}">For artists</a>
+@endguest
 @auth
     @if (auth()->user()->atLeast(\App\Enums\Role::Editor))
         <a href="{{ route('admin.dashboard') }}" class="{{ $link }}">Admin</a>
     @endif
-    @if (auth()->user()->atLeast(\App\Enums\Role::Contributor))
+    @if (\App\Support\ProAccess::ownsArtist())
+        <a href="{{ route('pro.dashboard') }}" class="{{ $link }} font-semibold text-accent-600">Artist dashboard</a>
+    @elseif (auth()->user()->atLeast(\App\Enums\Role::Contributor))
         <a href="{{ route('contribute.index') }}" class="{{ $link }}">Contribute</a>
     @endif
     <a href="{{ route('account.edit') }}" class="{{ $link }}">Account</a>
