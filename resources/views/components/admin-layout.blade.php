@@ -30,5 +30,5 @@
                class="whitespace-nowrap border-b-2 py-3 {{ request()->routeIs($pattern) ? 'border-accent-600 font-medium text-accent-700' : 'border-transparent hover:text-accent-600' }}">{{ $label }}</a>
         @endforeach
     </nav>
-    {{ $slot }}
+    <div class="admin-ui">{{ $slot }}</div>
 </x-layouts.app>

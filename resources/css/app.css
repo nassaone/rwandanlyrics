@@ -1,84 +1,77 @@
 @import 'tailwindcss';
+@import '@fontsource/outfit/400.css';
+@import '@fontsource/outfit/500.css';
+@import '@fontsource/outfit/600.css';
+@import '@fontsource/outfit/700.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/700.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+/* Afro Noir Luxe: dark is the default. Gold is the single accent. */
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-serif: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Georgia, Cambria, serif;
-  --color-accent-50: #f1f8f4;
-  --color-accent-100: #dcefe4;
-  --color-accent-600: #1b6b45;
-  --color-accent-700: #14553a;
-  --color-page: #ffffff;
-  --color-on-accent: #ffffff;
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Cormorant Garamond', ui-serif, 'Iowan Old Style', Georgia, Cambria, serif;
+  --font-serif: 'Cormorant Garamond', ui-serif, 'Iowan Old Style', Georgia, Cambria, serif;
+
+  --color-page: #0c0d0c;
+  --color-surface: #151715;
+  --color-ink: #f1ebdd;
+  --color-muted: #a8a293;
+  --color-line: #292c28;
+  --color-accent-50: #1a170f;
+  --color-accent-100: #2b2515;
+  --color-accent-600: #d8a545;
+  --color-accent-700: #ecc578;
+  --color-on-accent: #1a1304;
   --color-sun: #fad201;
   --color-on-sun: #14201a;
   --color-sky: #1fa0dc;
-  --color-ink: #14201a;
-  --color-muted: #55625b;
-  --color-line: #e2e8e4;
-  --color-surface: #f6f8f6;
+  --color-red-50: #2a1414;
+  --color-red-200: #6b2222;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+  --color-green-50: #10261a;
+  --color-green-200: #245c3a;
+  --color-green-800: #bbf7d0;
 }
 
-:root { color-scheme: light dark; }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --color-page: #0e1512;
-    --color-surface: #151e19;
-    --color-ink: #e6eee8;
-    --color-muted: #9fb0a6;
-    --color-line: #27332d;
-    --color-accent-50: #122219;
-    --color-accent-100: #1b3526;
-    --color-accent-600: #4cc38a;
-    --color-accent-700: #8fe0b8;
-    --color-on-accent: #06150d;
-    --color-red-50: #2a1414;
-    --color-red-200: #6b2222;
-    --color-red-700: #fca5a5;
-    --color-red-800: #fecaca;
-    --color-green-50: #10261a;
-    --color-green-200: #245c3a;
-    --color-green-800: #bbf7d0;
-  }
-}
-:root[data-theme="dark"] {
-    --color-page: #0e1512;
-    --color-surface: #151e19;
-    --color-ink: #e6eee8;
-    --color-muted: #9fb0a6;
-    --color-line: #27332d;
-    --color-accent-50: #122219;
-    --color-accent-100: #1b3526;
-    --color-accent-600: #4cc38a;
-    --color-accent-700: #8fe0b8;
-    --color-on-accent: #06150d;
-    --color-red-50: #2a1414;
-    --color-red-200: #6b2222;
-    --color-red-700: #fca5a5;
-    --color-red-800: #fecaca;
-    --color-green-50: #10261a;
-    --color-green-200: #245c3a;
-    --color-green-800: #bbf7d0;
+:root { color-scheme: dark; }
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-page: #faf7f0;
+  --color-surface: #f2ede2;
+  --color-ink: #1b1710;
+  --color-muted: #6b6455;
+  --color-line: #e2d9c6;
+  --color-accent-50: #f7eedb;
+  --color-accent-100: #f0e0bd;
+  --color-accent-600: #94650f;
+  --color-accent-700: #6e4a0b;
+  --color-on-accent: #ffffff;
+  --color-red-50: #fef2f2;
+  --color-red-200: #fecaca;
+  --color-red-700: #b91c1c;
+  --color-red-800: #991b1b;
+  --color-green-50: #f0fdf4;
+  --color-green-200: #bbf7d0;
+  --color-green-800: #166534;
 }
 
-.icon-sun { display: none; }
-:root[data-theme="dark"] .icon-moon { display: none; }
-:root[data-theme="dark"] .icon-sun { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .icon-moon { display: none; }
-  :root:not([data-theme="light"]) .icon-sun { display: block; }
-}
+.icon-sun { display: block; }
+.icon-moon { display: none; }
+:root[data-theme="light"] .icon-sun { display: none; }
+:root[data-theme="light"] .icon-moon { display: block; }
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
-  body { @apply bg-page text-ink antialiased; font-size: 1rem; line-height: 1.6; }
-  h1 { @apply font-bold tracking-tight; font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); line-height: 1.15; }
-  h2 { @apply font-semibold tracking-tight; font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem); line-height: 1.25; }
+  body { @apply bg-page text-ink antialiased; font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; }
+  h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem); line-height: 1.08; }
+  h2 { font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem); line-height: 1.15; }
   h3 { @apply font-semibold; font-size: 1.0625rem; line-height: 1.35; }
   img { max-width: 100%; height: auto; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-accent-600; }
@@ -86,10 +79,19 @@
 }
 
 [x-cloak] { display: none !important; }
-.lyrics { white-space: pre-line; font-family: var(--font-serif); font-size: 1.1875rem; line-height: 1.85; overflow-wrap: anywhere; max-width: 36rem; }
+
+/* Admin screens stay in the plain sans-serif for dense information. */
+.admin-ui :is(h1, h2) { font-family: var(--font-sans); letter-spacing: normal; }
+
+/* A faint ruled lyric sheet behind hero areas. */
+.hero-lines {
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 2.5rem, color-mix(in srgb, var(--color-accent-600) 9%, transparent) 2.5rem, color-mix(in srgb, var(--color-accent-600) 9%, transparent) calc(2.5rem + 1px));
+}
+
+.lyrics { white-space: pre-line; font-family: var(--font-serif); font-weight: 500; font-size: 1.375rem; line-height: 1.75; overflow-wrap: anywhere; max-width: 36rem; }
 
 .policy { line-height: 1.75; }
-.policy h2 { margin-top: 2rem; font-size: 1.125rem; font-weight: 600; }
+.policy h2 { margin-top: 2rem; font-size: 1.25rem; font-weight: 600; }
 .policy p, .policy ul, .policy ol { margin-top: 0.75rem; }
 .policy ul { list-style: disc; padding-left: 1.5rem; }
 .policy ol { list-style: decimal; padding-left: 1.5rem; }

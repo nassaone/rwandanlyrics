@@ -16,8 +16,7 @@
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <meta name="color-scheme" content="light dark">
     <script src="{{ asset('theme-init.js') }}"></script>
-    <meta name="theme-color" content="#1b6b45" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0e1512" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0c0d0c">
     <meta property="og:site_name" content="{{ config('app.name') }}">
     <meta property="og:title" content="{{ $title ?? config('app.name') }}">
     <meta property="og:description" content="{{ $pageDescription }}">
@@ -43,7 +42,7 @@
     <header class="sticky top-0 z-30 border-b border-line bg-page/95 backdrop-blur" x-data="{ open: false }" @keydown.escape.window="open = false">
         <div class="flex h-1" aria-hidden="true"><span class="flex-1 bg-accent-600"></span><span class="flex-1 bg-sun"></span><span class="flex-1 bg-sky"></span></div>
         <div class="mx-auto max-w-5xl px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-            <a href="{{ route('home') }}" class="font-bold text-xl tracking-tight">Vocal Vibes <span class="text-accent-600">Nation</span></a>
+            <a href="{{ route('home') }}" class="font-display text-2xl font-bold tracking-tight">Vocal Vibes <span class="text-accent-600">Nation</span></a>
             <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Main">
                 <x-nav-links />
             </nav>
@@ -81,33 +80,51 @@
     @endunless
 
     <footer class="border-t border-line bg-surface text-sm text-muted">
-        <div class="mx-auto max-w-5xl px-4 sm:px-6 py-8 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-start">
-            <div>
-                <p class="font-bold text-ink text-base">Vocal Vibes <span class="text-accent-600">Nation</span></p>
-                <p class="mt-1 max-w-xs">{{ config('rwandanlyrics.tagline', 'Rwandan and East African lyrics, artists and albums.') }}</p>
-                <p class="mt-3">&copy; {{ date('Y') }} {{ config('app.name') }}</p>
-                @php
-                    $social = ['facebook' => 'Facebook', 'instagram' => 'Instagram', 'x' => 'X', 'youtube' => 'YouTube', 'tiktok' => 'TikTok', 'whatsapp' => 'WhatsApp'];
-                    $settingsSvc = app(\App\Services\SettingsService::class);
-                @endphp
-                <ul class="mt-2 flex flex-wrap gap-x-4">
-                    @foreach ($social as $k => $label)
-                        @if ($url = $settingsSvc->value('social_'.$k))
-                            <li><a href="{{ $url }}" rel="noopener noreferrer me" class="inline-flex min-h-11 items-center hover:text-accent-600">{{ $label }}</a></li>
-                        @endif
-                    @endforeach
-                </ul>
+        <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+            <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+                <div>
+                    <p class="font-display text-3xl font-semibold text-ink">Vocal Vibes <span class="text-accent-600">Nation</span></p>
+                    <p class="mt-2 max-w-xs">{{ config('rwandanlyrics.tagline', 'Rwandan and East African lyrics, artists and albums.') }}</p>
+                    @php
+                        $social = ['facebook' => 'Facebook', 'instagram' => 'Instagram', 'x' => 'X', 'youtube' => 'YouTube', 'tiktok' => 'TikTok', 'whatsapp' => 'WhatsApp'];
+                        $settingsSvc = app(\App\Services\SettingsService::class);
+                    @endphp
+                    <ul class="mt-3 flex flex-wrap gap-x-4">
+                        @foreach ($social as $k => $label)
+                            @if ($url = $settingsSvc->value('social_'.$k))
+                                <li><a href="{{ $url }}" rel="noopener noreferrer me" class="inline-flex min-h-11 items-center hover:text-accent-600">{{ $label }}</a></li>
+                            @endif
+                        @endforeach
+                    </ul>
+                </div>
+                <nav aria-label="Explore">
+                    <h2 class="font-sans text-sm font-semibold tracking-normal text-ink">Explore</h2>
+                    <ul class="mt-3 space-y-1">
+                        <li><a href="{{ route('songs.index') }}" class="inline-block py-1.5 hover:text-accent-600">Lyrics</a></li>
+                        <li><a href="{{ route('artists.index') }}" class="inline-block py-1.5 hover:text-accent-600">Artists</a></li>
+                        <li><a href="{{ route('albums.index') }}" class="inline-block py-1.5 hover:text-accent-600">Albums</a></li>
+                        <li><a href="{{ route('genres.index') }}" class="inline-block py-1.5 hover:text-accent-600">Genres</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="For artists">
+                    <h2 class="font-sans text-sm font-semibold tracking-normal text-ink">For artists</h2>
+                    <ul class="mt-3 space-y-1">
+                        <li><a href="{{ route('pro.index') }}" class="inline-block py-1.5 hover:text-accent-600">Vocal Vibes Nation Pro</a></li>
+                        <li><a href="{{ route('lyrics.request') }}" class="inline-block py-1.5 hover:text-accent-600">Request a lyric</a></li>
+                        <li><a href="{{ route('contribute.create') }}" class="inline-block py-1.5 hover:text-accent-600">Add lyrics</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Legal">
+                    <h2 class="font-sans text-sm font-semibold tracking-normal text-ink">Legal</h2>
+                    <ul class="mt-3 space-y-1">
+                        <li><a href="{{ route('legal.privacy') }}" class="inline-block py-1.5 hover:text-accent-600">Privacy</a></li>
+                        <li><a href="{{ route('legal.copyright') }}" class="inline-block py-1.5 hover:text-accent-600">Copyright policy</a></li>
+                        <li><a href="{{ route('legal.takedown') }}" class="inline-block py-1.5 hover:text-accent-600">Takedown requests</a></li>
+                        <li><a href="{{ route('legal.corrections') }}" class="inline-block py-1.5 hover:text-accent-600">Report an error</a></li>
+                    </ul>
+                </nav>
             </div>
-            <nav class="grid grid-cols-2 gap-x-8 gap-y-1 sm:grid-cols-2" aria-label="Footer">
-                <a href="{{ route('songs.index') }}" class="py-1.5 hover:text-accent-600">Lyrics</a>
-                <a href="{{ route('legal.privacy') }}" class="py-1.5 hover:text-accent-600">Privacy</a>
-                <a href="{{ route('artists.index') }}" class="py-1.5 hover:text-accent-600">Artists</a>
-                <a href="{{ route('legal.copyright') }}" class="py-1.5 hover:text-accent-600">Copyright policy</a>
-                <a href="{{ route('genres.index') }}" class="py-1.5 hover:text-accent-600">Genres</a>
-                <a href="{{ route('legal.takedown') }}" class="py-1.5 hover:text-accent-600">Takedown requests</a>
-                <span class="hidden sm:block"></span>
-                <a href="{{ route('legal.corrections') }}" class="py-1.5 hover:text-accent-600">Report an error</a>
-            </nav>
+            <p class="mt-10 border-t border-line pt-6">&copy; {{ date('Y') }} {{ config('app.name') }}</p>
         </div>
     </footer>
     <x-site-code position="body_end" />

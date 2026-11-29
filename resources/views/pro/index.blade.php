@@ -1,19 +1,19 @@
 @php($owner = auth()->check() && \App\Models\Artist::where('claimed_by', auth()->id())->exists())
 <x-layouts.app title="Vocal Vibes Nation Pro: free profiles for artists" description="Claim your artist profile on Vocal Vibes Nation Pro. Free for Rwandan and East African artists: a page you control, correct lyrics, and every song found on Google.">
-    <section class="rounded-2xl bg-accent-600 px-6 py-12 text-on-accent sm:px-12 sm:py-16">
-        <p class="text-sm font-semibold text-on-accent/80">Vocal Vibes Nation Pro</p>
+    <section class="hero-lines rounded-3xl border border-line bg-surface px-6 py-12 text-ink sm:px-12 sm:py-16">
+        <p class="text-sm font-semibold text-accent-600">Vocal Vibes Nation Pro</p>
         <h1 class="mt-3 max-w-2xl text-4xl font-bold leading-tight sm:text-5xl">Your music. Your page. Your lyrics.</h1>
-        <p class="mt-5 max-w-xl text-lg text-on-accent/90">Free for Rwandan and East African artists. Claim your profile, keep your lyrics correct, and get found by the people searching for your songs.</p>
+        <p class="mt-5 max-w-xl text-lg text-muted">Free for Rwandan and East African artists. Claim your profile, keep your lyrics correct, and get found by the people searching for your songs.</p>
         <div class="mt-8 flex flex-wrap gap-3">
             @auth
                 @if ($owner)
-                    <a href="{{ route('pro.dashboard') }}" class="inline-flex min-h-12 items-center rounded-full bg-sun px-6 font-semibold text-on-sun hover:opacity-90">Open your dashboard</a>
+                    <a href="{{ route('pro.dashboard') }}" class="inline-flex min-h-12 items-center rounded-full bg-accent-600 px-6 font-semibold text-on-accent hover:bg-accent-700">Open your dashboard</a>
                 @else
-                    <a href="{{ route('pro.claim') }}" class="inline-flex min-h-12 items-center rounded-full bg-sun px-6 font-semibold text-on-sun hover:opacity-90">Claim your profile</a>
+                    <a href="{{ route('pro.claim') }}" class="inline-flex min-h-12 items-center rounded-full bg-accent-600 px-6 font-semibold text-on-accent hover:bg-accent-700">Claim your profile</a>
                 @endif
             @else
-                <a href="{{ route('register') }}" class="inline-flex min-h-12 items-center rounded-full bg-sun px-6 font-semibold text-on-sun hover:opacity-90">Create a free account</a>
-                <a href="{{ route('login') }}" class="inline-flex min-h-12 items-center rounded-full border border-on-accent/50 px-6 font-semibold hover:bg-on-accent/10">Log in to claim</a>
+                <a href="{{ route('register') }}" class="inline-flex min-h-12 items-center rounded-full bg-accent-600 px-6 font-semibold text-on-accent hover:bg-accent-700">Create a free account</a>
+                <a href="{{ route('login') }}" class="inline-flex min-h-12 items-center rounded-full border border-line px-6 font-semibold hover:bg-page">Log in to claim</a>
             @endauth
         </div>
     </section>
