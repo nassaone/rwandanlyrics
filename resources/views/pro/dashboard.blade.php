@@ -46,7 +46,7 @@
         @if ($submissions->isEmpty())
             <p class="mt-2 text-sm text-muted">Songs and lyrics you send are reviewed by an editor before they go live. Use "Add a song or lyrics" above.</p>
         @else
-            <ul class="mt-3 divide-y divide-line rounded-xl border border-line">
+            <ul class="mt-3 divide-y divide-line rounded-2xl border border-line bg-surface">
                 @foreach ($submissions as $s)
                     <li class="flex flex-wrap items-center justify-between gap-2 p-4">
                         <span class="font-medium">{{ $s->title }} <span class="font-normal text-muted">by {{ $s->artist_name }}</span></span>

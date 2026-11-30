@@ -46,7 +46,7 @@
 
         @if ($claims->isNotEmpty())
             <h2 class="mt-10 text-xl font-bold">Your claims</h2>
-            <ul class="mt-3 divide-y divide-line rounded-xl border border-line">
+            <ul class="mt-3 divide-y divide-line rounded-2xl border border-line bg-surface">
                 @foreach ($claims as $claim)
                     <li class="flex flex-wrap items-center justify-between gap-2 p-4">
                         <div>

@@ -48,7 +48,7 @@
                 ['Send your claim', 'Tell us who you are and share a link from your official YouTube, Instagram or Facebook.'],
                 ['We check and approve', 'An editor reviews your proof. Once approved, the profile is yours.'],
             ] as $i => [$title, $text])
-                <li class="rounded-xl border border-line p-5">
+                <li class="rounded-2xl border border-line bg-surface p-5">
                     <span class="flex size-9 items-center justify-center rounded-full bg-accent-600 font-bold text-on-accent">{{ $i + 1 }}</span>
                     <h3 class="mt-3 text-lg font-semibold">{{ $title }}</h3>
                     <p class="mt-1 text-sm text-muted">{{ $text }}</p>
@@ -59,7 +59,7 @@
 
     <section class="mt-12 max-w-3xl" aria-labelledby="faq-heading">
         <h2 id="faq-heading" class="text-2xl font-bold">Questions</h2>
-        <div class="mt-4 divide-y divide-line rounded-xl border border-line">
+        <div class="mt-4 divide-y divide-line rounded-2xl border border-line bg-surface">
             @foreach ([
                 ['Is it really free?', 'Yes. Claiming and managing your profile costs nothing.'],
                 ['How do you check it is me?', 'We look at the link you send. It should come from your official channel, so we can see it belongs to you. We may write back for more proof.'],
