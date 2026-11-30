@@ -46,7 +46,7 @@
     } catch (\Throwable $e) {
         $genreChips = [];
     }
-    $chips = ['Trending' => route('songs.index', ['sort' => 'trending']), 'Charts' => route('charts.index')];
+    $chips = ['Trending' => route('songs.index', ['sort' => 'trending']), 'Charts' => route('charts.index'), 'A to Z' => route('lyrics.az')];
     foreach ($genreChips as $name => $slug) {
         $chips[$name] = route('songs.index', ['genre' => $slug]);
     }

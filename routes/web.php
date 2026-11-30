@@ -200,6 +200,7 @@ Route::post('/songs/{slug}/comments', [\App\Http\Controllers\CommentController::
 Route::post('/comments/{comment}/report', [\App\Http\Controllers\CommentController::class, 'report'])->middleware('throttle:10,10,comment-report')->name('comments.report');
 Route::post('/songs/{slug}/meaning', [\App\Http\Controllers\MeaningController::class, 'store'])->middleware(['auth', 'throttle:5,60,song-meaning'])->name('meanings.store');
 Route::get('/charts', [\App\Http\Controllers\ChartController::class, 'index'])->name('charts.index');
+Route::get('/lyrics/a-z/{letter?}', [\App\Http\Controllers\LyricsIndexController::class, 'show'])->where('letter', '[A-Za-z]|other')->name('lyrics.az');
 Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':editor'])
     ->prefix('admin')->name('admin.')->group(function () {
         Route::get('lyric-requests', [AdminLyricRequestController::class, 'index'])->name('lyric-requests.index');
