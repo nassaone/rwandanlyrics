@@ -105,3 +105,6 @@
     background-image: none;
   }
 }
+
+/* Lyrics: comfortable but compact line spacing */
+.lyrics p { margin: 0; line-height: 1.6; }

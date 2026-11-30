@@ -15,7 +15,7 @@
             <div class="relative h-28 bg-gradient-to-br from-accent-600/30 via-surface to-page sm:h-40" aria-hidden="true"><x-logo-mark class="absolute right-6 top-1/2 h-16 w-auto -translate-y-1/2 text-accent-600/15 sm:h-24" /></div>
         @endif
         <div class="flex flex-col gap-4 px-5 pb-6 sm:flex-row sm:items-end sm:px-8">
-            <div class="-mt-12 shrink-0 sm:-mt-16">
+            <div class="relative z-10 -mt-12 shrink-0 sm:-mt-16">
                 <x-avatar :media="$artist->image" :name="$artist->name" size="size-24 sm:size-32 text-4xl ring-4 ring-surface" />
             </div>
             <div class="min-w-0">

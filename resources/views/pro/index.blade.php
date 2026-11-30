@@ -25,14 +25,14 @@
                 ['Your profile, in your hands', 'Claim your page and prove it is you. Your name, bio and songs stay under your control.', true],
                 ['Found on Google', 'Every artist and song page is listed for search, so fans find your lyrics the moment they look.', true],
                 ['Correct your own lyrics', 'Send the right words and our editors publish them with your name as the source.', true],
-                ['Upload your songs', 'Add new songs and lyrics to your profile yourself.', false],
+                ['Upload your songs', 'Send new songs and lyrics from your dashboard. An editor reviews each one before it goes live.', false],
                 ['See who is listening', 'Views for each of your songs, so you know what fans care about.', false],
                 ['Verified badge', 'A mark on your page so fans know it is the real you.', false],
             ] as [$title, $text, $live])
                 <div class="rounded-xl border border-line bg-surface p-5">
                     <div class="flex items-start justify-between gap-3">
                         <h3 class="text-lg font-semibold">{{ $title }}</h3>
-                        @unless ($live)<span class="shrink-0 rounded-full bg-sun px-2.5 py-0.5 text-xs font-medium text-on-sun">Coming soon</span>@endunless
+                        
                     </div>
                     <p class="mt-2 text-sm text-muted">{{ $text }}</p>
                 </div>
