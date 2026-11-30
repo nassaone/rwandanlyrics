@@ -33,15 +33,32 @@
         </div>
     </form>
 
+@php
+    // Top genres by visible songs, cached for an hour. Never breaks the page if the query fails.
+    try {
+        $genreChips = \Illuminate\Support\Facades\Cache::remember('home.genre_chips', 3600, function () {
+            return \App\Models\Genre::query()
+                ->withCount(['songs' => fn ($q) => $q->publiclyVisible()])
+                ->orderByDesc('songs_count')->limit(5)->get()
+                ->filter(fn ($g) => $g->songs_count > 0)
+                ->mapWithKeys(fn ($g) => [$g->name => $g->slug])->all();
+        });
+    } catch (\Throwable $e) {
+        $genreChips = [];
+    }
+    $chips = ['Trending' => route('songs.index', ['sort' => 'trending'])];
+    foreach ($genreChips as $name => $slug) {
+        $chips[$name] = route('songs.index', ['genre' => $slug]);
+    }
+    $chips += [
+        'Browse all lyrics' => route('songs.index'),
+        'Artists' => route('artists.index'),
+        'Genres' => route('genres.index'),
+        'Request a lyric' => route('lyrics.request'),
+    ];
+@endphp
     <nav aria-label="Quick search" class="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible">
-        @foreach ([
-            'Trending' => route('songs.index', ['sort' => 'trending']),
-            'Browse all lyrics' => route('songs.index'),
-            'A to Z' => route('songs.index', ['sort' => 'az']),
-            'Artists' => route('artists.index'),
-            'Genres' => route('genres.index'),
-            'Request a lyric' => route('lyrics.request'),
-        ] as $label => $url)
+        @foreach ($chips as $label => $url)
             <a href="{{ $url }}" class="inline-flex min-h-10 shrink-0 items-center rounded-full border border-line bg-page px-4 text-sm font-medium transition-colors hover:border-accent-600/60 hover:text-accent-600">{{ $label }}</a>
         @endforeach
     </nav>

@@ -70,6 +70,7 @@ class SecurityAndPerformanceTest extends TestCase
 
     private function queryCounts(): array
     {
+        \Illuminate\Support\Facades\Cache::flush();
         $counts = [];
         foreach (['/', '/songs', '/artists', '/genres/rock', '/artists/lead-artist', '/albums/big-album', '/songs/song-1', '/search?q=song', '/sitemaps/songs-1.xml', '/sitemaps/artists-1.xml'] as $url) {
             DB::flushQueryLog();
