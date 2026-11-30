@@ -9,6 +9,8 @@
         'Languages' => ['admin.languages.index', 'admin.languages.*'],
         'Submissions' => ['admin.submissions.index', 'admin.submissions.*'],
         'Lyric requests' => ['admin.lyric-requests.index', 'admin.lyric-requests.*'],
+        'Comments' => ['admin.comments.index', 'admin.comments.*'],
+        'Song meanings' => ['admin.meanings.index', 'admin.meanings.*'],
         'Analytics' => ['admin.analytics.index', 'admin.analytics.*'],
         'Media' => ['admin.media.index', 'admin.media.*'],
         'Redirects' => ['admin.redirects.index', 'admin.redirects.*'],

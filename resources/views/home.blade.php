@@ -39,7 +39,7 @@
 
     @if ($trending->isNotEmpty())
         <section class="mt-10" aria-labelledby="popular">
-            <h2 id="popular" class="mt-1">Trending now</h2>
+            <div class="flex items-baseline justify-between gap-3"><h2 id="popular" class="mt-1">Trending now</h2><a href="{{ route('charts.index') }}" class="text-sm font-medium text-accent-600 hover:underline">Full chart</a></div>
             <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
                 @foreach ($trending as $song)
                     @php($cover = $song->cover ?? $song->album?->cover)

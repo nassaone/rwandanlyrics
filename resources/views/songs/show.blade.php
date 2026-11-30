@@ -77,6 +77,9 @@
                 @endif
             </section>
 
+            <x-song-meaning :song="$song" />
+            <x-song-comments :song="$song" />
+
             <x-ad-slot name="song_bottom" />
         </div>
 

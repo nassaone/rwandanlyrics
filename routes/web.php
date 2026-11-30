@@ -194,8 +194,20 @@ Route::middleware(['auth', EnsureUserIsActive::class])->prefix('pro')->name('pro
 Route::get('/request-lyric', [LyricRequestController::class, 'create'])->name('lyrics.request');
 Route::post('/request-lyric', [LyricRequestController::class, 'storeNew'])->middleware('throttle:5,60,lyric-request-new')->name('lyrics.request.store');
 Route::post('/songs/{slug}/request-lyrics', [LyricRequestController::class, 'store'])->middleware('throttle:20,60,lyric-request')->name('lyrics.request.song');
+
+// Comments, song meanings and the chart.
+Route::post('/songs/{slug}/comments', [\App\Http\Controllers\CommentController::class, 'store'])->middleware('throttle:5,10,song-comment')->name('comments.store');
+Route::post('/comments/{comment}/report', [\App\Http\Controllers\CommentController::class, 'report'])->middleware('throttle:10,10,comment-report')->name('comments.report');
+Route::post('/songs/{slug}/meaning', [\App\Http\Controllers\MeaningController::class, 'store'])->middleware(['auth', 'throttle:5,60,song-meaning'])->name('meanings.store');
+Route::get('/charts', [\App\Http\Controllers\ChartController::class, 'index'])->name('charts.index');
 Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':editor'])
     ->prefix('admin')->name('admin.')->group(function () {
         Route::get('lyric-requests', [AdminLyricRequestController::class, 'index'])->name('lyric-requests.index');
         Route::delete('lyric-requests/{lyricRequest}', [AdminLyricRequestController::class, 'destroy'])->name('lyric-requests.destroy');
+        Route::get('comments', [\App\Http\Controllers\Admin\CommentController::class, 'index'])->name('comments.index');
+        Route::post('comments/{comment}/approve', [\App\Http\Controllers\Admin\CommentController::class, 'approve'])->name('comments.approve');
+        Route::delete('comments/{comment}', [\App\Http\Controllers\Admin\CommentController::class, 'destroy'])->name('comments.destroy');
+        Route::get('meanings', [\App\Http\Controllers\Admin\MeaningController::class, 'index'])->name('meanings.index');
+        Route::post('meanings/{meaning}/approve', [\App\Http\Controllers\Admin\MeaningController::class, 'approve'])->name('meanings.approve');
+        Route::delete('meanings/{meaning}', [\App\Http\Controllers\Admin\MeaningController::class, 'destroy'])->name('meanings.destroy');
     });
