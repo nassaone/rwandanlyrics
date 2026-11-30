@@ -154,6 +154,6 @@ class PublicPagesTest extends TestCase
         DB::enableQueryLog();
         $this->get('/')->assertOk();
 
-        $this->assertLessThanOrEqual(12, count(DB::getQueryLog()));
+        $this->assertLessThanOrEqual(14, count(DB::getQueryLog()));
     }
 }

@@ -52,7 +52,7 @@ class SeoController extends Controller
 
         if ($type === 'pages') {
             $paths = ['/'];
-            foreach (['songs.index', 'artists.index', 'albums.index', 'genres.index', 'pro.index', 'legal.privacy', 'legal.copyright', 'legal.takedown', 'legal.corrections'] as $name) {
+            foreach (['songs.index', 'artists.index', 'albums.index', 'genres.index', 'pro.index', 'charts.index', 'legal.privacy', 'legal.copyright', 'legal.takedown', 'legal.corrections'] as $name) {
                 if (Route::has($name)) {
                     $paths[] = route($name, [], false);
                 }

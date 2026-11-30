@@ -4,6 +4,7 @@
 <a href="{{ route('artists.index') }}" class="{{ $link }}">Artists</a>
 <a href="{{ route('albums.index') }}" class="{{ $link }}">Albums</a>
 <a href="{{ route('genres.index') }}" class="{{ $link }}">Genres</a>
+<a href="{{ route('charts.index') }}" class="{{ $link }}">Charts</a>
 @guest
     <a href="{{ route('pro.index') }}" class="{{ $link }}">For artists</a>
 @endguest
