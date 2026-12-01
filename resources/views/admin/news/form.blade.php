@@ -5,6 +5,30 @@
     $format = old('format', $editing ? ($article->format ?: 'markdown') : 'html');
 @endphp
 <x-admin-layout :title="$editing ? 'Edit article' : 'New article'">
+    <style>
+        .jodit-container:not(.jodit_inline) { border: 1px solid var(--color-line) !important; border-radius: .75rem; overflow: hidden; background: var(--color-surface) !important; }
+        .jodit-container .jodit-toolbar__box:not(:empty) { background: var(--color-surface) !important; border-bottom: 1px solid var(--color-line) !important; }
+        .jodit-container .jodit-workplace { background: var(--color-page) !important; }
+        .jodit-container .jodit-wysiwyg { background: var(--color-page) !important; color: var(--color-ink) !important; font-size: 1.05rem; line-height: 1.7; padding: 1rem 1.25rem !important; }
+        .jodit-container .jodit-wysiwyg h2, .jodit-container .jodit-wysiwyg h3, .jodit-container .jodit-wysiwyg h4 { font-family: var(--font-display); }
+        .jodit-container .jodit-wysiwyg a { color: var(--color-accent-600); }
+        .jodit-container .jodit-wysiwyg blockquote { border-left: 3px solid var(--color-accent-600); margin-left: 0; padding-left: 1rem; color: var(--color-ink); }
+        .jodit-container .jodit-wysiwyg table, .jodit-container .jodit-wysiwyg td, .jodit-container .jodit-wysiwyg th { border-color: var(--color-line) !important; }
+        .jodit-container .jodit-placeholder { color: var(--color-muted) !important; }
+        .jodit-container .jodit-toolbar-button__button, .jodit-container .jodit-toolbar-button__text, .jodit-container .jodit-toolbar-button__trigger { color: var(--color-ink) !important; }
+        .jodit-container .jodit-icon { fill: var(--color-ink) !important; stroke: var(--color-ink) !important; }
+        .jodit-container .jodit-toolbar-button_disabled .jodit-icon, .jodit-container .jodit-toolbar-button[disabled] .jodit-icon { opacity: .35; }
+        .jodit-container .jodit-toolbar-button:hover:not([disabled]) .jodit-toolbar-button__button { background: color-mix(in srgb, var(--color-accent-600) 22%, transparent) !important; }
+        .jodit-container .jodit-toolbar-button_active .jodit-toolbar-button__button { background: color-mix(in srgb, var(--color-accent-600) 35%, transparent) !important; }
+        .jodit-container .jodit-toolbar__box .jodit-ui-separator { border-color: var(--color-line) !important; }
+        .jodit-container .jodit-status-bar { background: var(--color-surface) !important; color: var(--color-muted) !important; border-top: 1px solid var(--color-line) !important; }
+        .jodit-container .jodit-status-bar .jodit-status-bar__item, .jodit-container .jodit-status-bar .jodit-status-bar__item span { color: var(--color-muted) !important; }
+        .jodit-popup__content, .jodit-dialog__panel, .jodit-ui-group, .jodit-ui-block { background: var(--color-surface) !important; color: var(--color-ink) !important; }
+        .jodit-popup__content .jodit-toolbar-button__text, .jodit-dialog__header-title, .jodit-ui-input__label, .jodit-ui-checkbox__label { color: var(--color-ink) !important; }
+        .jodit-ui-input__input, .jodit-ui-input__wrapper input, .jodit-ui-block input, .jodit-ui-block textarea { background: var(--color-page) !important; color: var(--color-ink) !important; border-color: var(--color-line) !important; }
+        .jodit-ui-button_variant_primary, .jodit-ui-button_status_primary { background: var(--color-accent-600) !important; color: var(--color-on-accent) !important; }
+        .jodit-tabs__buttons .jodit-ui-button { color: var(--color-ink) !important; }
+    </style>
     <form id="news-form" method="post" enctype="multipart/form-data" action="{{ $editing ? route('admin.news.update', $article) : route('admin.news.store') }}" class="max-w-4xl space-y-5">
         @csrf
         @if ($editing) @method('PUT') @endif
@@ -109,12 +133,13 @@
                 if (editor || format.value !== 'html') return;
                 var dark = document.documentElement.getAttribute('data-theme') !== 'light';
                 editor = Jodit.make(body, {
-                    theme: dark ? 'dark' : 'default',
+                    theme: 'default',
                     height: 560, minHeight: 360,
                     toolbarAdaptive: true, toolbarSticky: false,
                     showXPathInStatusbar: false, showCharsCounter: true, showWordsCounter: true,
                     askBeforePasteHTML: false, askBeforePasteFromWord: false,
                     defaultActionOnPaste: 'insert_clear_html', defaultActionOnPasteFromWord: 'insert_clear_html',
+                    removeButtons: ['font', 'fontsize', 'brush', 'align', 'left', 'center', 'right', 'justify', 'indent', 'outdent', 'copyformat', 'symbols', 'print', 'preview', 'file', 'classSpan', 'spellcheck', 'ai-commands', 'ai-assistant', 'speechRecognize', 'lineHeight', 'cut', 'copy', 'paste', 'selectall', 'superscript', 'subscript', 'find', 'about'],
                     buttons: ['paragraph', 'bold', 'italic', 'underline', 'strikethrough', '|', 'ul', 'ol', '|', 'link', 'image', 'video', 'table', 'hr', '|', 'undo', 'redo', 'eraser', '|', 'fullsize', 'source'],
                     link: { openInNewTabCheckbox: true, noFollowCheckbox: false },
                     uploader: {
