@@ -1,6 +1,6 @@
-@props(['song'])
+@props(['song', 'comments' => null])
 @php
-    $comments = \App\Models\SongComment::where('song_id', $song->id)->where('status', 'visible')->latest('id')->limit(50)->get();
+    $comments ??= \App\Models\SongComment::where('song_id', $song->id)->where('status', 'visible')->latest('id')->limit(50)->get();
     $field = 'w-full rounded-xl border border-line bg-page px-4 py-3 text-base placeholder:text-muted focus:border-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-600/30';
 @endphp
 <section id="comments" class="mt-10" aria-labelledby="comments-heading">

@@ -6,6 +6,7 @@
 <a href="{{ route('genres.index') }}" class="{{ $link }}">Genres</a>
 <a href="{{ route('charts.index') }}" class="{{ $link }}">Charts</a>
 <a href="{{ route('news.index') }}" class="{{ $link }}">News</a>
+<a href="{{ route('favorites.index') }}" class="{{ $link }}">Saved</a>
 @guest
     <a href="{{ route('pro.index') }}" class="{{ $link }}">For artists</a>
 @endguest

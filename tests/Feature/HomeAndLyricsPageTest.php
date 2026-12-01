@@ -50,6 +50,6 @@ class HomeAndLyricsPageTest extends TestCase
         $this->get(route('songs.show', $song->slug))->assertOk()
             ->assertSee('View all lyrics by Card Star')
             ->assertSee('youtube-nocookie.com/embed/dQw4w9WgXcQ', false)
-            ->assertSee('Open on YouTube');
+            ->assertSee('Watch on YouTube');
     }
 }

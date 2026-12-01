@@ -2,9 +2,9 @@
 @php
     $payload = $song->title.($artists ? ' - '.$artists : '')."\n\n".trim((string) $body)."\n\nLyrics from ".config('app.name').': '.url()->current();
     $filename = (\Illuminate\Support\Str::slug($song->title.' '.$artists) ?: 'lyrics').'.txt';
-    $btn = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-page px-4 py-2 text-sm font-medium hover:bg-surface';
+    $cell = 'flex min-h-12 items-center justify-center gap-2 text-sm font-medium transition-colors hover:bg-page';
 @endphp
-<div class="flex flex-wrap items-center gap-2" data-lyrics-toolbar
+<div class="grid {{ $body ? 'grid-cols-3' : 'grid-cols-1' }} divide-x divide-line rounded-2xl border border-line bg-surface" data-lyrics-toolbar
      x-data="{
         copied: false,
         text: @js($payload),
@@ -33,16 +33,16 @@
             setTimeout(() => URL.revokeObjectURL(link.href), 1000);
         },
      }">
-    <x-share :title="$song->title" :text="'Lyrics of '.$song->title.($artists ? ' by '.$artists : '').' on '.config('app.name')" />
+    <x-share :title="$song->title" :text="'Lyrics of '.$song->title.($artists ? ' by '.$artists : '').' on '.config('app.name')" :flat="true" :radius="$body ? 'rounded-l-2xl' : 'rounded-2xl'" />
 
     @if ($body)
-        <button type="button" @click="copy()" class="{{ $btn }}">
-            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        <button type="button" @click="copy()" class="{{ $cell }}">
+            <svg class="size-[18px] text-accent-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
             <span x-show="! copied">Copy</span>
-            <span x-show="copied" style="display: none;" role="status">Copied</span>
+            <span x-show="copied" style="display: none;" class="text-accent-600" role="status">Copied</span>
         </button>
-        <button type="button" @click="download()" class="{{ $btn }}">
-            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+        <button type="button" @click="download()" class="{{ $cell }} rounded-r-2xl">
+            <svg class="size-[18px] text-accent-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
             Download
         </button>
     @endif

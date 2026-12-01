@@ -1,5 +1,10 @@
-@props(['title' => null, 'text' => null])
-<div class="relative inline-block"
+@props(['title' => null, 'text' => null, 'flat' => false, 'radius' => 'rounded-l-2xl'])
+@php
+    $btnClass = $flat
+        ? 'flex w-full min-h-12 items-center justify-center gap-2 text-sm font-medium transition-colors hover:bg-page '.$radius
+        : 'inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-page px-4 py-2 text-sm font-medium hover:bg-surface';
+@endphp
+<div class="relative {{ $flat ? 'block' : 'inline-block' }}"
      x-data="{
         open: false,
         copied: false,
@@ -31,7 +36,7 @@
      @keydown.escape.window="open = false"
      @click.outside="open = false">
     <button type="button" @click="share()" aria-haspopup="menu" :aria-expanded="open"
-            class="inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-page px-4 py-2 text-sm font-medium hover:bg-surface">
+            class="{{ $btnClass }}">
         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
         Share
     </button>

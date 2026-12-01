@@ -1,6 +1,7 @@
 @php($artistNames = $song->artists->pluck('name')->join(', '))
 @php($hasInfo = $album || $song->track_number || $song->release_date || $song->language || $song->rights_holder)
 @php($viewCount = app(\App\Services\ViewStats::class)->songViews($song->id))
+@php($comments = \App\Models\SongComment::where('song_id', $song->id)->where('status', 'visible')->latest('id')->limit(50)->get())
 <x-layouts.app
     :title="$song->seo_title ?: $song->title.' lyrics'.($artistNames ? ' - '.$artistNames : '')"
     :description="$song->seo_description ?: (($song->currentLyric ? 'Lyrics of ' : 'Watch and add the lyrics of ').$song->title.($artistNames ? ' by '.$artistNames : '').' on Vocal Vibes Nation.')"
@@ -33,9 +34,17 @@
                 </div>
             </header>
 
-            @if ($viewCount > 0)
-                <p class="mt-5 text-sm text-muted" data-views>{{ \App\Services\ViewStats::compact($viewCount) }} {{ \Illuminate\Support\Str::plural('view', $viewCount) }}</p>
-            @endif
+            <div class="mt-5 flex flex-wrap items-center gap-2 text-sm">
+                @if ($viewCount > 0)
+                    <span class="inline-flex min-h-10 items-center gap-1.5 px-1 text-muted" data-views><svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>{{ \App\Services\ViewStats::compact($viewCount) }} {{ \Illuminate\Support\Str::plural('view', $viewCount) }}</span>
+                @endif
+                <x-favorite-button :song="$song" />
+                <a href="#comments" class="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line px-3.5 font-medium transition-colors hover:border-accent-600/60 hover:text-accent-600" data-comments-link>
+                    <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>
+                    Comments @if ($comments->count() > 0)<span class="rounded-full bg-accent-600/20 px-2 text-xs font-semibold text-accent-600">{{ $comments->count() >= 50 ? '50+' : $comments->count() }}</span>@endif
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </a>
+            </div>
 
             @if ($song->description)
                 <p class="mt-5 max-w-2xl whitespace-pre-line text-muted">{{ $song->description }}</p>
@@ -78,7 +87,7 @@
             </section>
 
             <x-song-meaning :song="$song" />
-            <x-song-comments :song="$song" />
+            <x-song-comments :song="$song" :comments="$comments" />
 
             <x-ad-slot name="song_bottom" />
         </div>
