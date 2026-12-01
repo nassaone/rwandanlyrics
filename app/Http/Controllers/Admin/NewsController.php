@@ -101,7 +101,7 @@ class NewsController extends Controller
 
     private function attributes(Request $request, array $data, ?NewsArticle $existing): array
     {
-        $publishedAt = filled($data['published_at'] ?? null) ? Carbon::parse($data['published_at']) : $existing?->published_at;
+        $publishedAt = filled($data['published_at'] ?? null) ? Carbon::parse($data['published_at'], 'Africa/Kigali')->setTimezone(config('app.timezone')) : $existing?->published_at;
         if ($data['status'] === 'published' && ! $publishedAt) {
             $publishedAt = now();
         }

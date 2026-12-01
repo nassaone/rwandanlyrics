@@ -14,7 +14,7 @@
                 <li class="flex flex-wrap items-center justify-between gap-3 p-3">
                     <div class="min-w-0">
                         <p class="font-medium">{{ $a->title }}</p>
-                        <p class="text-sm text-muted">{{ $a->category }} · {{ $a->isLive() ? 'Published '.$a->published_at->diffForHumans() : ($a->status === 'published' ? 'Scheduled '.$a->published_at->format('j M Y H:i') : 'Draft') }}</p>
+                        <p class="text-sm text-muted">{{ $a->category }} · {{ $a->isLive() ? 'Published '.$a->published_at->diffForHumans() : ($a->status === 'published' ? 'Scheduled '.$a->published_at->copy()->setTimezone('Africa/Kigali')->format('j M Y H:i') : 'Draft') }}</p>
                     </div>
                     <div class="flex items-center gap-3 text-sm">
                         <a href="{{ route('news.show', $a->slug) }}" class="text-accent-600 hover:underline">{{ $a->isLive() ? 'View' : 'Preview' }}</a>

@@ -1,7 +1,7 @@
 @php
     $f = 'mt-1 w-full rounded-lg border border-line bg-page px-3 py-2 focus:border-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-600/30';
     $editing = $article->exists;
-    $publishedValue = old('published_at', $article->published_at?->format('Y-m-d\TH:i'));
+    $publishedValue = old('published_at', $article->published_at?->copy()->setTimezone('Africa/Kigali')->format('Y-m-d\TH:i'));
 @endphp
 <x-admin-layout :title="$editing ? 'Edit article' : 'New article'">
     <form method="post" enctype="multipart/form-data" action="{{ $editing ? route('admin.news.update', $article) : route('admin.news.store') }}" class="max-w-3xl space-y-5">
@@ -62,7 +62,7 @@
                 <select name="status" class="{{ $f }}"><option value="draft" @selected(old('status', $article->status) === 'draft')>Draft (not public)</option><option value="published" @selected(old('status', $article->status) === 'published')>Published</option></select></label>
             <label class="block"><span class="font-medium">Publish date and time</span>
                 <input type="datetime-local" name="published_at" value="{{ $publishedValue }}" class="{{ $f }}">
-                <span class="text-sm text-muted">Leave empty to publish now. A future time schedules it.</span></label>
+                <span class="text-sm text-muted">Rwanda time (CAT). Leave empty to publish now. A future time schedules it.</span></label>
         </div>
 
         <div class="flex gap-3">
