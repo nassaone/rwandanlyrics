@@ -37,12 +37,12 @@
 
     @if ($body)
         <button type="button" @click="copy()" class="{{ $cell }}">
-            <svg class="size-[18px] text-accent-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <svg width="18" height="18" class="size-[18px] text-accent-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
             <span x-show="! copied">Copy</span>
             <span x-show="copied" style="display: none;" class="text-accent-600" role="status">Copied</span>
         </button>
         <button type="button" @click="download()" class="{{ $cell }} rounded-r-2xl">
-            <svg class="size-[18px] text-accent-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+            <svg width="18" height="18" class="size-[18px] text-accent-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
             Download
         </button>
     @endif

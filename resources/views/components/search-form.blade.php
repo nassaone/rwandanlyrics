@@ -21,7 +21,7 @@
       @keydown.escape="open = false" @click.outside="open = false">
     <label for="q" class="sr-only">Search songs, artists, albums</label>
     <div class="relative min-w-0 flex-1">
-        <svg class="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-accent-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <svg width="20" height="20" class="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-accent-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" x-ref="input" name="q" type="search" maxlength="100" value="{{ request('q') }}" placeholder="Search songs, artists, albums"
                autocomplete="off" enterkeyhint="search" x-model="q" @input="suggest()" @focus="suggest()"
                class="w-full min-w-0 min-h-12 rounded-2xl border-2 border-line bg-page py-2.5 pl-11 pr-11 text-base shadow-sm transition placeholder:text-muted focus:border-accent-600 focus:outline-none focus:ring-4 focus:ring-accent-600/20">
@@ -45,7 +45,7 @@
         </div>
     </div>
     <button type="submit" class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-accent-600 px-4 font-semibold text-on-accent hover:bg-accent-700 sm:px-6">
-        <svg class="size-5 sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <svg width="20" height="20" class="size-5 sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <span class="sr-only sm:not-sr-only">Search</span>
     </button>
 </form>
