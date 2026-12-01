@@ -69,6 +69,27 @@ class NewsController extends Controller
         return redirect()->route('admin.news.index')->with('status', 'Article deleted.');
     }
 
+    /** Images dropped or uploaded inside the visual editor. Returns the format the editor expects. */
+    public function uploadImage(Request $request): \Illuminate\Http\JsonResponse
+    {
+        $v = \Illuminate\Support\Facades\Validator::make($request->all(), [
+            'files' => ['required', 'array', 'max:10'],
+            'files.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+        ]);
+        if ($v->fails()) {
+            return response()->json(['success' => false, 'error' => 1, 'message' => $v->errors()->first()], 422);
+        }
+
+        $urls = [];
+        foreach ($request->file('files') as $file) {
+            $name = Str::random(24).'.'.strtolower($file->getClientOriginalExtension() ?: 'jpg');
+            $file->move(public_path('uploads/news-inline'), $name);
+            $urls[] = '/uploads/news-inline/'.$name;
+        }
+
+        return response()->json(['success' => true, 'error' => 0, 'files' => $urls, 'baseurl' => '', 'message' => '']);
+    }
+
     public function chartRecap(): RedirectResponse
     {
         $a = ChartRecap::draft();

@@ -217,5 +217,6 @@ Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':editor
         Route::post('meanings/{meaning}/approve', [\App\Http\Controllers\Admin\MeaningController::class, 'approve'])->name('meanings.approve');
         Route::delete('meanings/{meaning}', [\App\Http\Controllers\Admin\MeaningController::class, 'destroy'])->name('meanings.destroy');
         Route::post('news/chart-recap', [\App\Http\Controllers\Admin\NewsController::class, 'chartRecap'])->name('news.chart-recap');
+        Route::post('news/upload-image', [\App\Http\Controllers\Admin\NewsController::class, 'uploadImage'])->name('news.upload-image');
         Route::resource('news', \App\Http\Controllers\Admin\NewsController::class)->except('show');
     });

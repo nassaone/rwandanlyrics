@@ -2,9 +2,10 @@
     $f = 'mt-1 w-full rounded-lg border border-line bg-page px-3 py-2 focus:border-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-600/30';
     $editing = $article->exists;
     $publishedValue = old('published_at', $article->published_at?->copy()->setTimezone('Africa/Kigali')->format('Y-m-d\TH:i'));
+    $format = old('format', $editing ? ($article->format ?: 'markdown') : 'html');
 @endphp
 <x-admin-layout :title="$editing ? 'Edit article' : 'New article'">
-    <form method="post" enctype="multipart/form-data" action="{{ $editing ? route('admin.news.update', $article) : route('admin.news.store') }}" class="max-w-3xl space-y-5">
+    <form id="news-form" method="post" enctype="multipart/form-data" action="{{ $editing ? route('admin.news.update', $article) : route('admin.news.store') }}" class="max-w-4xl space-y-5">
         @csrf
         @if ($editing) @method('PUT') @endif
         <h1 class="text-2xl font-bold">{{ $editing ? 'Edit article' : 'New article' }}</h1>
@@ -30,9 +31,19 @@
         <label class="block"><span class="font-medium">Summary (shown in lists and search results)</span>
             <textarea name="excerpt" rows="2" maxlength="320" class="{{ $f }}">{{ old('excerpt', $article->excerpt) }}</textarea></label>
 
-        <label class="block"><span class="font-medium">Article (Markdown)</span>
-            <textarea name="body" rows="18" required class="{{ $f }} font-mono text-sm">{{ old('body', $article->body) }}</textarea>
-            <span class="text-sm text-muted">Use <code>## Heading</code>, <code>**bold**</code>, <code>- list</code>. Link songs and artists inside the text, for example <code>[Njozi](/songs/njozi)</code> or <code>[Artist](/artists/artist-slug)</code>. These internal links help readers and search engines.</span></label>
+        <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-medium">Article</span>
+                <label class="flex items-center gap-2 text-sm">Format
+                    <select name="format" id="format" class="rounded-lg border border-line bg-page px-2 py-1">
+                        <option value="html" @selected($format === 'html')>HTML (visual editor)</option>
+                        <option value="markdown" @selected($format === 'markdown')>Markdown</option>
+                    </select></label>
+            </div>
+            <textarea name="body" id="body" rows="18" class="{{ $f }} font-mono text-sm">{{ old('body', $article->body) }}</textarea>
+            <p id="help-markdown" class="mt-1 hidden text-sm text-muted">Use <code>## Heading</code>, <code>**bold**</code>, <code>- list</code>. Link songs and artists inside the text, for example <code>[Njozi](/songs/njozi)</code>.</p>
+            <p id="help-html" class="mt-1 hidden text-sm text-muted">Use the toolbar for headings, lists, links, images, tables and YouTube videos. Press <strong>&lt;/&gt;</strong> to see or edit the HTML. Link songs and artists with addresses like <code>/songs/njozi</code>. Scripts, colours, inline styles and other embeds are removed automatically. Changing the format does not convert text you already wrote.</p>
+        </div>
 
         <div class="grid gap-4 sm:grid-cols-2">
             <label class="block"><span class="font-medium">Cover image</span>
@@ -70,4 +81,73 @@
             <a href="{{ route('admin.news.index') }}" class="inline-flex min-h-11 items-center px-4 text-muted hover:text-ink">Back to list</a>
         </div>
     </form>
+
+    <script>
+    (function () {
+        var form = document.getElementById('news-form');
+        var format = document.getElementById('format');
+        var body = document.getElementById('body');
+        var helpMd = document.getElementById('help-markdown');
+        var helpHtml = document.getElementById('help-html');
+        var editor = null;
+        var BASE = 'https://cdnjs.cloudflare.com/ajax/libs/jodit/4.7.6/es2021/jodit.min';
+        var token = document.querySelector('#news-form input[name=_token]').value;
+
+        function load(done) {
+            if (window.Jodit) return done();
+            var css = document.createElement('link');
+            css.rel = 'stylesheet'; css.href = BASE + '.css';
+            document.head.appendChild(css);
+            var js = document.createElement('script');
+            js.src = BASE + '.js'; js.onload = done;
+            js.onerror = function () { alert('The visual editor could not load. You can still write HTML in the plain box, or switch to Markdown.'); };
+            document.head.appendChild(js);
+        }
+
+        function start() {
+            load(function () {
+                if (editor || format.value !== 'html') return;
+                var dark = document.documentElement.getAttribute('data-theme') !== 'light';
+                editor = Jodit.make(body, {
+                    theme: dark ? 'dark' : 'default',
+                    height: 560, minHeight: 360,
+                    toolbarAdaptive: true, toolbarSticky: false,
+                    showXPathInStatusbar: false, showCharsCounter: true, showWordsCounter: true,
+                    askBeforePasteHTML: false, askBeforePasteFromWord: false,
+                    defaultActionOnPaste: 'insert_clear_html', defaultActionOnPasteFromWord: 'insert_clear_html',
+                    buttons: ['paragraph', 'bold', 'italic', 'underline', 'strikethrough', '|', 'ul', 'ol', '|', 'link', 'image', 'video', 'table', 'hr', '|', 'undo', 'redo', 'eraser', '|', 'fullsize', 'source'],
+                    link: { openInNewTabCheckbox: true, noFollowCheckbox: false },
+                    uploader: {
+                        url: @json(route('admin.news.upload-image')),
+                        format: 'json',
+                        headers: { 'X-CSRF-TOKEN': token, 'Accept': 'application/json' },
+                        isSuccess: function (resp) { return !!resp.success; },
+                        getMessage: function (resp) { return resp.message || ''; },
+                        process: function (resp) { return { files: resp.files || [], path: '', baseurl: resp.baseurl || '', error: resp.error ? 1 : 0, msg: resp.message || '' }; },
+                        defaultHandlerSuccess: function (data) {
+                            var j = this.j || this, sel = j.s || j.selection;
+                            (data.files || []).forEach(function (url) { sel.insertImage(url, null, 'auto'); });
+                        },
+                        error: function (e) { alert(e && e.message ? e.message : 'The image could not be uploaded (JPG, PNG or WebP, up to 3 MB).'); }
+                    }
+                });
+            });
+        }
+
+        function stop() {
+            if (editor) { body.value = editor.value; editor.destruct(); editor = null; }
+        }
+
+        function apply() {
+            var isHtml = format.value === 'html';
+            helpHtml.classList.toggle('hidden', !isHtml);
+            helpMd.classList.toggle('hidden', isHtml);
+            isHtml ? start() : stop();
+        }
+
+        format.addEventListener('change', apply);
+        form.addEventListener('submit', function () { if (editor) body.value = editor.value; });
+        apply();
+    })();
+    </script>
 </x-admin-layout>
