@@ -25,7 +25,7 @@ class NewsController extends Controller
 
     public function create(): View
     {
-        return view('admin.news.form', ['article' => new NewsArticle(['category' => 'New releases', 'status' => 'draft']), 'artistNames' => '', 'songNames' => '']);
+        return view('admin.news.form', ['article' => (new NewsArticle)->forceFill(['category' => 'New releases', 'status' => 'draft']), 'artistNames' => '', 'songNames' => '']);
     }
 
     public function edit(NewsArticle $news): View

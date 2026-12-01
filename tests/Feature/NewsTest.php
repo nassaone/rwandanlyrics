@@ -47,6 +47,15 @@ class NewsTest extends TestCase
         $this->actingAs($editor)->get(route('news.show', 'draft'))->assertOk()->assertSee('Preview');
     }
 
+    public function test_editor_can_open_the_article_forms(): void
+    {
+        $editor = User::factory()->role(Role::Editor)->create();
+        $this->actingAs($editor)->get(route('admin.news.index'))->assertOk();
+        $this->actingAs($editor)->get(route('admin.news.create'))->assertOk()->assertSee('New article');
+        $a = $this->article();
+        $this->actingAs($editor)->get(route('admin.news.edit', $a))->assertOk()->assertSee('Big Release');
+    }
+
     public function test_editor_can_create_an_article(): void
     {
         $editor = User::factory()->role(Role::Editor)->create();
