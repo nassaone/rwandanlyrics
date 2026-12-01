@@ -105,6 +105,7 @@
                         <li><a href="{{ route('albums.index') }}" class="inline-block py-1.5 hover:text-accent-600">Albums</a></li>
                         <li><a href="{{ route('genres.index') }}" class="inline-block py-1.5 hover:text-accent-600">Genres</a></li>
                         <li><a href="{{ route('lyrics.az') }}" class="inline-block py-1.5 hover:text-accent-600">Lyrics A to Z</a></li>
+                        <li><a href="{{ route('news.index') }}" class="inline-block py-1.5 hover:text-accent-600">News</a></li>
                     </ul>
                 </nav>
                 <nav aria-label="For artists">

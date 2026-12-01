@@ -137,7 +137,7 @@ Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':editor
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
 Route::get('/sitemap.xml', [SeoController::class, 'index'])->name('seo.sitemap');
 Route::get('/sitemaps/{type}-{page}.xml', [SeoController::class, 'show'])
-    ->where(['type' => 'pages|songs|artists|albums|genres', 'page' => '[0-9]+'])
+    ->where(['type' => 'pages|songs|artists|albums|genres|news', 'page' => '[0-9]+'])
     ->name('seo.sitemap.show');
 
 Route::get('/privacy', LegalPageController::class)->defaults('page', 'privacy')->name('legal.privacy');
@@ -201,6 +201,11 @@ Route::post('/comments/{comment}/report', [\App\Http\Controllers\CommentControll
 Route::post('/songs/{slug}/meaning', [\App\Http\Controllers\MeaningController::class, 'store'])->middleware(['auth', 'throttle:5,60,song-meaning'])->name('meanings.store');
 Route::get('/charts', [\App\Http\Controllers\ChartController::class, 'index'])->name('charts.index');
 Route::get('/lyrics/a-z/{letter?}', [\App\Http\Controllers\LyricsIndexController::class, 'show'])->where('letter', '[A-Za-z]|other')->name('lyrics.az');
+
+// News.
+Route::get('/news', [\App\Http\Controllers\NewsController::class, 'index'])->name('news.index');
+Route::get('/news/feed.xml', [\App\Http\Controllers\NewsController::class, 'feed'])->name('news.feed');
+Route::get('/news/{slug}', [\App\Http\Controllers\NewsController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('news.show');
 Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':editor'])
     ->prefix('admin')->name('admin.')->group(function () {
         Route::get('lyric-requests', [AdminLyricRequestController::class, 'index'])->name('lyric-requests.index');
@@ -211,4 +216,6 @@ Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':editor
         Route::get('meanings', [\App\Http\Controllers\Admin\MeaningController::class, 'index'])->name('meanings.index');
         Route::post('meanings/{meaning}/approve', [\App\Http\Controllers\Admin\MeaningController::class, 'approve'])->name('meanings.approve');
         Route::delete('meanings/{meaning}', [\App\Http\Controllers\Admin\MeaningController::class, 'destroy'])->name('meanings.destroy');
+        Route::post('news/chart-recap', [\App\Http\Controllers\Admin\NewsController::class, 'chartRecap'])->name('news.chart-recap');
+        Route::resource('news', \App\Http\Controllers\Admin\NewsController::class)->except('show');
     });

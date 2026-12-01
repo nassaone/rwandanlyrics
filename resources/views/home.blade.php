@@ -61,6 +61,7 @@
     @endif
 
     <x-home-chart />
+    <x-home-news />
 
     @unless (\App\Support\ProAccess::ownsArtist())
         <section class="mt-12 overflow-hidden rounded-3xl border border-accent-600/40 bg-accent-50 px-6 py-10 sm:px-12" aria-labelledby="pro-band">

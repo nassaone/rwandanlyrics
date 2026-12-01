@@ -32,7 +32,7 @@ class SeoController extends Controller
     public function index(): Response
     {
         $entries = '';
-        foreach (['pages', 'songs', 'artists', 'albums', 'genres'] as $type) {
+        foreach (['pages', 'songs', 'artists', 'albums', 'genres', 'news'] as $type) {
             $total = $type === 'pages' ? 1 : $this->query($type)->count();
             if ($total === 0) {
                 continue;
@@ -52,7 +52,7 @@ class SeoController extends Controller
 
         if ($type === 'pages') {
             $paths = ['/'];
-            foreach (['songs.index', 'artists.index', 'albums.index', 'genres.index', 'pro.index', 'charts.index', 'lyrics.az', 'legal.privacy', 'legal.copyright', 'legal.takedown', 'legal.corrections'] as $name) {
+            foreach (['songs.index', 'artists.index', 'albums.index', 'genres.index', 'pro.index', 'charts.index', 'lyrics.az', 'news.index', 'legal.privacy', 'legal.copyright', 'legal.takedown', 'legal.corrections'] as $name) {
                 if (Route::has($name)) {
                     $paths[] = route($name, [], false);
                 }
@@ -63,7 +63,7 @@ class SeoController extends Controller
         } else {
             $models = $this->query($type)->orderBy('id')->forPage($page, self::PER_SITEMAP)->get();
             abort_if($models->isEmpty() && $page > 1, 404);
-            $route = ['songs' => 'songs.show', 'artists' => 'artists.show', 'albums' => 'albums.show', 'genres' => 'genres.show'][$type];
+            $route = ['songs' => 'songs.show', 'artists' => 'artists.show', 'albums' => 'albums.show', 'genres' => 'genres.show', 'news' => 'news.show'][$type];
             foreach ($models as $model) {
                 $urls .= '<url><loc>'.e(route($route, $model->slug)).'</loc>'
                     .($model->updated_at ? '<lastmod>'.$model->updated_at->toAtomString().'</lastmod>' : '')
@@ -82,6 +82,7 @@ class SeoController extends Controller
             'artists' => Artist::published()->where('artists.noindex', false),
             'albums' => Album::published()->where('albums.noindex', false),
             'genres' => Genre::query(),
+            'news' => \App\Models\NewsArticle::published()->where('news_articles.noindex', false),
         };
     }
 
