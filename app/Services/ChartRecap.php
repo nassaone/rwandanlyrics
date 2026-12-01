@@ -15,7 +15,7 @@ class ChartRecap
             return null;
         }
 
-        $slug = 'top-10-lyrics-'.now()->format('o-\WW');
+        $slug = strtolower('top-10-lyrics-'.now()->format('o-\WW'));
         if ($existing = NewsArticle::where('slug', $slug)->first()) {
             return $existing;
         }

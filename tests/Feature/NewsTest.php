@@ -47,6 +47,12 @@ class NewsTest extends TestCase
         $this->actingAs($editor)->get(route('news.show', 'draft'))->assertOk()->assertSee('Preview');
     }
 
+    public function test_slugs_with_capital_letters_still_open(): void
+    {
+        $this->article(['slug' => 'top-10-lyrics-2026-W49', 'title' => 'Weekly recap']);
+        $this->get('/news/top-10-lyrics-2026-W49')->assertOk()->assertSee('Weekly recap');
+    }
+
     public function test_editor_can_open_the_article_forms(): void
     {
         $editor = User::factory()->role(Role::Editor)->create();

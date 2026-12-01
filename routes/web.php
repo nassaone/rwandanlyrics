@@ -205,7 +205,7 @@ Route::get('/lyrics/a-z/{letter?}', [\App\Http\Controllers\LyricsIndexController
 // News.
 Route::get('/news', [\App\Http\Controllers\NewsController::class, 'index'])->name('news.index');
 Route::get('/news/feed.xml', [\App\Http\Controllers\NewsController::class, 'feed'])->name('news.feed');
-Route::get('/news/{slug}', [\App\Http\Controllers\NewsController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('news.show');
+Route::get('/news/{slug}', [\App\Http\Controllers\NewsController::class, 'show'])->where('slug', '[A-Za-z0-9-]+')->name('news.show');
 Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':editor'])
     ->prefix('admin')->name('admin.')->group(function () {
         Route::get('lyric-requests', [AdminLyricRequestController::class, 'index'])->name('lyric-requests.index');
