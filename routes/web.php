@@ -45,6 +45,7 @@ Route::middleware(ResolveRedirects::class)->group(function () {
 
     Route::get('/songs', [SongController::class, 'index'])->name('songs.index');
     Route::get('/songs/{slug}', [SongController::class, 'show'])->name('songs.show');
+    Route::get('/songs/{slug}/karaoke', [\App\Http\Controllers\KaraokeController::class, 'show'])->name('songs.karaoke');
 
     Route::get('/artists', [ArtistController::class, 'index'])->name('artists.index');
     Route::get('/artists/{slug}', [ArtistController::class, 'show'])->name('artists.show');
@@ -87,6 +88,8 @@ Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':editor
         Route::get('/', AdminController::class)->name('dashboard');
         Route::post('songs/bulk', [AdminSongController::class, 'bulk'])->name('songs.bulk');
         Route::resource('songs', AdminSongController::class)->except('show');
+        Route::get('songs/{id}/sync', [\App\Http\Controllers\Admin\SongSyncController::class, 'edit'])->whereNumber('id')->name('songs.sync');
+        Route::post('songs/{id}/sync', [\App\Http\Controllers\Admin\SongSyncController::class, 'update'])->whereNumber('id')->name('songs.sync.save');
         Route::post('artists/bulk', [AdminArtistController::class, 'bulk'])->name('artists.bulk');
         Route::resource('artists', AdminArtistController::class)->except('show');
         Route::post('artists/{artist}/merge', [AdminArtistController::class, 'merge'])->name('artists.merge');

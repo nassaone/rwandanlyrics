@@ -38,6 +38,12 @@
                 @if ($viewCount > 0)
                     <span class="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap px-1 text-muted" data-views><svg width="18" height="18" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>{{ \App\Services\ViewStats::compact($viewCount) }} {{ \Illuminate\Support\Str::plural('view', $viewCount) }}</span>
                 @endif
+                @if (! empty($song->lyrics_sync) && $song->youtube_id)
+                <a href="{{ route('songs.karaoke', $song->slug) }}" data-karaoke-link class="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-accent-600 px-3.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-700">
+                    <svg width="18" height="18" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    Karaoke
+                </a>
+                @endif
                 <x-favorite-button :song="$song" />
                 <a href="#comments" class="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-3.5 font-medium transition-colors hover:border-accent-600/60 hover:text-accent-600" data-comments-link>
                     <svg width="18" height="18" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>
