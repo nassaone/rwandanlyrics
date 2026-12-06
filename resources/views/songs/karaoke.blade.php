@@ -31,7 +31,7 @@ body{overflow:hidden;position:relative}
 .l{margin:0 0 .55em;font-size:clamp(1.55rem,6.4vw,2.7rem);line-height:1.22;font-weight:700;opacity:.32;transform-origin:left center;transition:opacity .35s,transform .35s,color .35s,text-shadow .35s;cursor:pointer}
 .l.next{opacity:.55}
 .l.on{opacity:1;color:#e6b04a;transform:scale(1.05);text-shadow:0 0 28px rgba(230,176,74,.45)}
-.mark{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:9px;padding:8px 18px 8px 10px;border-radius:999px;background:rgba(11,10,8,.82);border:1px solid rgba(230,176,74,.6);color:#f5efe3;font-size:1rem;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.55)}
+.mark{position:fixed;left:0;right:0;width:max-content;max-width:calc(100vw - 24px);margin:0 auto;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:9px;padding:8px 18px 8px 10px;border-radius:999px;background:rgba(11,10,8,.96);border:1px solid rgba(230,176,74,.7);color:#f5efe3;font-size:1rem;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.55)}
 .mark img{width:28px;height:28px;border-radius:7px;display:block}
 .mark b{color:#e6b04a;font-weight:700}
 #start{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(11,10,8,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:center;padding:24px}
