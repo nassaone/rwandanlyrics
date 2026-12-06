@@ -32,6 +32,14 @@ a{color:#e6b04a}
 .nudge{flex:none;display:flex;gap:4px}
 .nudge button{width:38px;height:32px;border-radius:8px;border:1px solid #3a3020;background:#1c1710;color:#f5efe3;font-size:.75rem}
 .warn{margin:12px 16px;padding:10px 12px;border:1px solid #6b4a14;border-radius:10px;background:#241a08;color:#f3d9a0}
+#pad{display:none}
+@media (max-width:700px){
+ #mark{display:none}
+ .vid{width:46vw}
+ #pad{display:block;position:fixed;left:0;right:0;bottom:0;z-index:8;min-height:104px;border:0;border-top:3px solid #17120a;background:#e6b04a;color:#17120a;font-size:1.1rem;font-weight:800;padding:12px 16px calc(12px + env(safe-area-inset-bottom));touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ #pad small{display:block;font-weight:600;opacity:.75;margin-top:3px;font-size:.85rem}
+ .list{padding-bottom:160px}
+}
 </style>
 </head>
 <body>
@@ -57,6 +65,7 @@ a{color:#e6b04a}
 </div>
 
 @if ($song->youtube_id && $lines)
+<button id="pad" type="button"><span id="padtxt">TAP</span><small>tap as soon as the line starts</small></button>
 <p class="warn">Tap the gold button the moment each line starts being sung. A small delay is removed for you. Fix any time with the -/+ buttons, then press Save. Tap a line to jump to it.</p>
 <div class="list" id="list"></div>
 
@@ -96,6 +105,7 @@ a{color:#e6b04a}
             r.querySelector('.tm').textContent = fmt(times[i]);
         });
         document.getElementById('next').textContent = cur < LINES.length ? 'Next: ' + LINES[cur] : 'All lines marked. Press Save timing.';
+        document.getElementById('padtxt').textContent = cur < LINES.length ? 'TAP: ' + LINES[cur] : 'All lines marked. Press Save timing.';
         var el = document.getElementById('r' + Math.min(cur, LINES.length - 1));
         if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
@@ -113,6 +123,7 @@ a{color:#e6b04a}
         var t = Math.max(0, player.getCurrentTime() - 0.2);
         if (cur > 0 && times[cur - 1] !== null && t < times[cur - 1]) t = times[cur - 1];
         times[cur] = Math.round(t * 100) / 100;
+        try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
         cur++;
         paint();
     }
@@ -132,6 +143,7 @@ a{color:#e6b04a}
         if (ready) { player.seekTo(Math.max(0, times[i] - 0.3), true); player.playVideo(); }
     });
     document.getElementById('mark').addEventListener('click', mark);
+    document.getElementById('pad').addEventListener('pointerdown', function (e) { e.preventDefault(); mark(); });
     document.getElementById('undo').addEventListener('click', function () { if (cur > 0) { cur--; times[cur] = null; paint(); } });
     document.getElementById('rate').addEventListener('change', function (e) { if (ready) player.setPlaybackRate(parseFloat(e.target.value)); });
     document.getElementById('save').addEventListener('click', function () {

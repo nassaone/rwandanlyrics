@@ -90,6 +90,7 @@ Route::middleware(['auth', EnsureUserIsActive::class, EnsureRole::class.':editor
         Route::resource('songs', AdminSongController::class)->except('show');
         Route::get('songs/{id}/sync', [\App\Http\Controllers\Admin\SongSyncController::class, 'edit'])->whereNumber('id')->name('songs.sync');
         Route::post('songs/{id}/sync', [\App\Http\Controllers\Admin\SongSyncController::class, 'update'])->whereNumber('id')->name('songs.sync.save');
+        Route::get('songs/sync/{slug}', [\App\Http\Controllers\Admin\SongSyncController::class, 'bySlug'])->where('slug', '[A-Za-z0-9-]+')->name('songs.sync.slug');
         Route::post('artists/bulk', [AdminArtistController::class, 'bulk'])->name('artists.bulk');
         Route::resource('artists', AdminArtistController::class)->except('show');
         Route::post('artists/{artist}/merge', [AdminArtistController::class, 'merge'])->name('artists.merge');

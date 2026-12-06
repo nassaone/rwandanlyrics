@@ -27,6 +27,11 @@ class SongSyncController extends Controller
         return view('admin.songs.sync', compact('song', 'lines', 'times'));
     }
 
+    public function bySlug(string $slug): \Illuminate\Http\RedirectResponse
+    {
+        return redirect()->route('admin.songs.sync', Song::where('slug', $slug)->firstOrFail()->id);
+    }
+
     public function update(Request $request, int $id): JsonResponse
     {
         $song = Song::with('currentLyric')->findOrFail($id);
