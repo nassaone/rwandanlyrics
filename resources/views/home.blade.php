@@ -2,6 +2,7 @@
 @push('head')
     <x-json-ld :data="\App\Support\SeoSchema::website()" />
 @endpush
+    <x-lyrics-ready-banner />
     <section class="hero-lines overflow-hidden rounded-3xl border border-line bg-surface px-4 py-6 sm:px-12 sm:py-16">
         <div class="grid grid-cols-[minmax(0,1fr)] items-center gap-6 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
             <div class="min-w-0">

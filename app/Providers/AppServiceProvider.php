@@ -25,6 +25,19 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        \App\Models\Lyric::created(function ($lyric) {
+            if (! $lyric->song_id) {
+                return;
+            }
+            \Illuminate\Support\Facades\DB::afterCommit(function () use ($lyric) {
+                try {
+                    \App\Services\RequestNotifier::fulfil((int) $lyric->song_id);
+                } catch (\Throwable $e) {
+                    report($e);
+                }
+            });
+        });
+
         try {
             $this->app->make(SettingsService::class)->applyToConfig();
         } catch (\Throwable) {

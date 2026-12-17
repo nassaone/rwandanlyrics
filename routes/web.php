@@ -196,6 +196,7 @@ Route::middleware(['auth', EnsureUserIsActive::class])->prefix('pro')->name('pro
 
 // Request a lyric.
 Route::get('/request-lyric', [LyricRequestController::class, 'create'])->name('lyrics.request');
+Route::get('/request-lyric/ready', [LyricRequestController::class, 'ready'])->middleware('throttle:60,1,lyric-ready')->name('lyrics.request.ready');
 Route::post('/request-lyric', [LyricRequestController::class, 'storeNew'])->middleware('throttle:5,60,lyric-request-new')->name('lyrics.request.store');
 Route::post('/songs/{slug}/request-lyrics', [LyricRequestController::class, 'store'])->middleware('throttle:20,60,lyric-request')->name('lyrics.request.song');
 

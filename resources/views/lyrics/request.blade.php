@@ -1,5 +1,6 @@
 <x-layouts.app title="Request a lyric" description="Ask for the lyrics of a Rwandan or East African song that is not on Vocal Vibes Nation yet." robots="noindex,follow">
     <div class="max-w-xl">
+        <x-lyrics-ready-banner />
         <h1 class="text-3xl font-bold">Request a lyric</h1>
         <p class="mt-2 text-muted">Tell us which song you are looking for. We use requests to decide which lyrics to add first.</p>
 
@@ -29,5 +30,15 @@
         </form>
 
         <p class="mt-5 text-sm text-muted">Know the words yourself? <a href="{{ route('contribute.create') }}" class="text-accent-600 hover:underline">Add the lyrics</a> and your name is shown as the contributor.</p>
+        @if ($recent->isNotEmpty())
+            <section class="mt-10" aria-labelledby="added">
+                <h2 id="added" class="text-2xl">Added because you asked</h2>
+                <ul class="mt-2">
+                    @foreach ($recent as $song)
+                        <x-song-row :song="$song" />
+                    @endforeach
+                </ul>
+            </section>
+        @endif
     </div>
 </x-layouts.app>

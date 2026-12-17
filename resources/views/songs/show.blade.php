@@ -77,9 +77,13 @@
                         <p class="text-lg font-semibold">Lyrics are not available for this song yet</p>
                         <p class="mx-auto mt-2 max-w-md text-sm text-muted">Know the words? Add them. An editor reviews every submission, and your name is shown as the contributor once the lyrics are approved.</p>
                         <a href="{{ route('contribute.create', ['song' => $song->slug]) }}" class="mt-5 inline-flex min-h-11 items-center justify-center rounded-md bg-accent-600 px-5 py-2 text-sm font-medium text-on-accent hover:bg-accent-700">Add lyrics</a>
-                        <form method="post" action="{{ route('lyrics.request.song', $song->slug) }}" class="mt-3">
+                        <form method="post" action="{{ route('lyrics.request.song', $song->slug) }}" class="mx-auto mt-3 max-w-sm space-y-2" x-data="{}"
+                              @submit="try { const k = 'vvn:requests'; const l = JSON.parse(localStorage.getItem(k) || '[]').filter((s) => s !== @js($song->slug)); l.unshift(@js($song->slug)); localStorage.setItem(k, JSON.stringify(l.slice(0, 50))); } catch (e) {}">
                             @csrf
+                            <label for="req-email" class="sr-only">Email me when it is added (optional)</label>
+                            <input id="req-email" type="email" name="email" maxlength="190" autocomplete="email" placeholder="Email me when it is added (optional)" class="w-full rounded-xl border border-line bg-page px-4 py-3 text-base placeholder:text-muted focus:border-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-600/30">
                             <button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-page px-5 py-2 text-sm font-medium hover:bg-accent-50">Request these lyrics</button>
+                            <p class="text-xs text-muted">With an email, we write to you once when the lyrics are added, then delete it. Without one, this phone shows you a notice on your next visit.</p>
                         </form>
                         @php($asked = \App\Models\LyricRequest::where('song_id', $song->id)->count())
                         @if ($asked > 0)
