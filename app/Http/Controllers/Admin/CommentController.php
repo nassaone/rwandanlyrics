@@ -26,6 +26,7 @@ class CommentController extends Controller
 
     public function destroy(SongComment $comment): RedirectResponse
     {
+        SongComment::where('parent_id', $comment->id)->delete();
         $comment->delete();
 
         return back()->with('status', 'Comment deleted.');

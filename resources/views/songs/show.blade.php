@@ -1,7 +1,7 @@
 @php($artistNames = $song->artists->pluck('name')->join(', '))
 @php($hasInfo = $album || $song->track_number || $song->release_date || $song->language || $song->rights_holder)
 @php($viewCount = app(\App\Services\ViewStats::class)->songViews($song->id))
-@php($comments = \App\Models\SongComment::where('song_id', $song->id)->where('status', 'visible')->latest('id')->limit(50)->get())
+@php($comments = \App\Models\SongComment::where('song_id', $song->id)->where('status', 'visible')->orderByRaw('pinned_at is null')->latest('id')->limit(100)->get())
 <x-layouts.app
     :title="$song->seo_title ?: $song->title.' lyrics'.($artistNames ? ' - '.$artistNames : '')"
     :description="$song->seo_description ?: (($song->currentLyric ? 'Lyrics of ' : 'Watch and add the lyrics of ').$song->title.($artistNames ? ' by '.$artistNames : '').' on Vocal Vibes Nation.')"
@@ -47,7 +47,7 @@
                 <x-favorite-button :song="$song" />
                 <a href="#comments" class="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-3.5 font-medium transition-colors hover:border-accent-600/60 hover:text-accent-600" data-comments-link>
                     <svg width="18" height="18" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>
-                    Comments @if ($comments->count() > 0)<span class="rounded-full bg-accent-600/20 px-2 text-xs font-semibold text-accent-600">{{ $comments->count() >= 50 ? '50+' : $comments->count() }}</span>@endif
+                    Comments @if ($comments->count() > 0)<span class="rounded-full bg-accent-600/20 px-2 text-xs font-semibold text-accent-600">{{ $comments->count() >= 100 ? '100+' : $comments->count() }}</span>@endif
                     <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </a>
             </div>

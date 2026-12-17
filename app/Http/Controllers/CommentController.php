@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CommentReport;
 use App\Models\Song;
 use App\Models\SongComment;
+use App\Support\Staff;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -35,7 +36,7 @@ class CommentController extends Controller
             return $back->with('comment_status', 'Comment posted.');
         }
 
-        if (preg_match(self::LINK_PATTERN, $data['body']) || preg_match(self::LINK_PATTERN, (string) ($data['name'] ?? ''))) {
+        if (! Staff::is($request->user()) && (preg_match(self::LINK_PATTERN, $data['body']) || preg_match(self::LINK_PATTERN, (string) ($data['name'] ?? '')))) {
             return $back->withErrors(['body' => 'Links are not allowed in comments.'])->withInput();
         }
 
@@ -46,13 +47,15 @@ class CommentController extends Controller
             return $back->with('comment_status', 'Comment posted.');
         }
 
-        $pending = (bool) config('comments.require_approval');
+        $staff = Staff::is($request->user());
+        $pending = ! $staff && (bool) config('comments.require_approval');
         (new SongComment)->forceFill([
             'song_id' => $song->id,
             'user_id' => $request->user()?->id,
-            'name' => trim((string) ($data['name'] ?? '')) ?: 'Fan',
+            'name' => $staff ? ($request->user()->name ?: 'Admin') : (trim((string) ($data['name'] ?? '')) ?: 'Fan'),
             'body' => trim($data['body']),
             'status' => $pending ? 'pending' : 'visible',
+            'is_staff' => $staff,
             'fingerprint' => $fingerprint,
         ])->save();
 
@@ -75,6 +78,39 @@ class CommentController extends Controller
 
         return redirect()->to(route('songs.show', $comment->song->slug).'#comments')
             ->with('comment_status', 'Thanks. An editor will review this comment.');
+    }
+
+    /** Staff reply. Replies sit under the top-level comment and carry the Verified badge. */
+    public function reply(Request $request, SongComment $comment): RedirectResponse
+    {
+        abort_unless(Staff::is($request->user()), 403);
+        $data = $request->validate(['body' => ['required', 'string', 'min:2', 'max:1000']]);
+        $song = Song::publiclyVisible()->whereKey($comment->song_id)->firstOrFail();
+
+        (new SongComment)->forceFill([
+            'song_id' => $song->id,
+            'user_id' => $request->user()->id,
+            'parent_id' => $comment->parent_id ?: $comment->id,
+            'name' => $request->user()->name ?: 'Admin',
+            'body' => trim($data['body']),
+            'status' => 'visible',
+            'is_staff' => true,
+            'fingerprint' => $this->fingerprint($request),
+        ])->save();
+
+        return redirect()->to(route('songs.show', $song->slug).'#comments')->with('comment_status', 'Reply posted.');
+    }
+
+    /** Staff pin or unpin a top-level comment. Pinned comments stay at the top. */
+    public function pin(Request $request, SongComment $comment): RedirectResponse
+    {
+        abort_unless(Staff::is($request->user()), 403);
+        abort_if($comment->parent_id !== null, 422);
+
+        $comment->forceFill(['pinned_at' => $comment->pinned_at ? null : now()])->save();
+
+        return redirect()->to(route('songs.show', $comment->song->slug).'#comments')
+            ->with('comment_status', $comment->pinned_at ? 'Comment pinned.' : 'Comment unpinned.');
     }
 
     private function fingerprint(Request $request): string

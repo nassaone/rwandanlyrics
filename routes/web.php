@@ -202,6 +202,8 @@ Route::post('/songs/{slug}/request-lyrics', [LyricRequestController::class, 'sto
 // Comments, song meanings and the chart.
 Route::post('/songs/{slug}/comments', [\App\Http\Controllers\CommentController::class, 'store'])->middleware('throttle:5,10,song-comment')->name('comments.store');
 Route::post('/comments/{comment}/report', [\App\Http\Controllers\CommentController::class, 'report'])->middleware('throttle:10,10,comment-report')->name('comments.report');
+Route::post('/comments/{comment}/reply', [\App\Http\Controllers\CommentController::class, 'reply'])->middleware(['auth', 'throttle:30,10,comment-reply'])->name('comments.reply');
+Route::post('/comments/{comment}/pin', [\App\Http\Controllers\CommentController::class, 'pin'])->middleware(['auth', 'throttle:30,10,comment-pin'])->name('comments.pin');
 Route::post('/songs/{slug}/meaning', [\App\Http\Controllers\MeaningController::class, 'store'])->middleware(['auth', 'throttle:5,60,song-meaning'])->name('meanings.store');
 Route::get('/charts', [\App\Http\Controllers\ChartController::class, 'index'])->name('charts.index');
 Route::get('/lyrics/a-z/{letter?}', [\App\Http\Controllers\LyricsIndexController::class, 'show'])->where('letter', '[A-Za-z]|other')->name('lyrics.az');
