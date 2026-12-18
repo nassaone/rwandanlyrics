@@ -21,25 +21,15 @@ class LyricRequestController extends Controller
         }
 
         $fingerprint = $this->fingerprint($request);
-        $email = filter_var(trim((string) $request->input('email')), FILTER_VALIDATE_EMAIL) ?: null;
-        $existing = LyricRequest::where('song_id', $song->id)->where('fingerprint', $fingerprint)->first();
-        if ($existing) {
-            if ($email && ! $existing->email) {
-                $existing->forceFill(['email' => $email])->save();
-
-                return back()->with('lyric_request', 'You already asked. We will also email you when these lyrics are added.');
-            }
-
+        if (LyricRequest::where('song_id', $song->id)->where('fingerprint', $fingerprint)->exists()) {
             return back()->with('lyric_request', 'You already asked for these lyrics. Thank you.');
         }
 
         (new LyricRequest)->forceFill([
-            'song_id' => $song->id, 'fingerprint' => $fingerprint, 'user_id' => $request->user()?->id, 'email' => $email,
+            'song_id' => $song->id, 'fingerprint' => $fingerprint, 'user_id' => $request->user()?->id,
         ])->save();
 
-        return back()->with('lyric_request', $email
-            ? 'Thank you. We will email you when these lyrics are added.'
-            : 'Thank you. Your request is counted. The more people ask, the sooner we add it.');
+        return back()->with('lyric_request', 'Thank you. Your request is counted. The more people ask, the sooner we add it.');
     }
 
     public function create(): View
